@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="1080" height="160" viewBox="0 0 1080 160" role="img" aria-labelledby="title desc">
+<title id="title">sim2sim 模式双进程通信</title>
+<desc id="desc">control_sim2sim_runtime 直接运行 RL 策略推理，没有 FSM 和 HMI，使用固定速度指令。它通过 control 通道向 driver_runtime 发送 ControlCmd，driver_runtime 运行 MuJoCo 仿真，通过 state 通道回传 RobotData。</desc>
+<defs><style>
+text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "PingFang SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif; }
+</style>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#286fbb"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#c65656"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#368361"/></marker>
+</defs>
+<rect width="1080" height="160" fill="#ffffff"/>
+<rect x="254" y="22" width="270" height="116" rx="12" fill="#f5f9ff" stroke="#4688c2" stroke-width="1.8"/>
+<text x="389" y="63" font-size="17" font-weight="700" text-anchor="middle" fill="#172635">control_sim2sim_runtime</text>
+<text x="389" y="87" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">RL 策略直接推理</text>
+<text x="389" y="107" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">无 FSM、无 HMI，固定速度指令</text>
+<rect x="664" y="22" width="162" height="116" rx="12" fill="#ffffff" stroke="#668093" stroke-width="1.8"/>
+<text x="745" y="73" font-size="17" font-weight="700" text-anchor="middle" fill="#172635">driver_runtime</text>
+<text x="745" y="97" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">MuJoCo 仿真</text>
+<path d="M528 67 H660" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<text x="594" y="59" font-size="14" font-weight="500" text-anchor="middle" fill="#172635">ControlCmd</text>
+<text x="594" y="41" font-size="13" font-weight="400" text-anchor="middle" fill="#536779">control 通道</text>
+<path d="M660 93 H528" fill="none" stroke="#c65656" stroke-width="2.4" marker-end="url(#red)"/>
+<text x="594" y="112" font-size="14" font-weight="500" text-anchor="middle" fill="#172635">RobotData</text>
+<text x="594" y="129" font-size="13" font-weight="400" text-anchor="middle" fill="#536779">state 通道</text>
+</svg>
