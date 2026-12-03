@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="1080" height="520" viewBox="0 0 1080 520" role="img" aria-labelledby="title desc">
+<title id="title">人形 SDK 运行框架</title>
+<desc id="desc">操作客户端包括终端 hmi_tui、网页与 Android App、手柄 hmi_gamepad、语音与 Agent 的 MCP 客户端，以及 ROS 2 导航的速度桥接和机体 TF 节点。它们各自通过 WebSocket 连接操作服务，可独立启动、退出和重连，同一时间只有一个客户端持有控制权。三个核心进程常驻运行，启动后保持 POWER_OFF：hmi_runtime 承载操作服务 operator_service，是唯一的操作入口，负责身份验证、控制权、请求确认和速度限幅；control_runtime 运行 behavior_manager 的状态机、安全检查和策略调度，包含 control_main 控制循环、rl_infer 策略推理和 motion_planner 规划器三个线程；driver_runtime 的 driver_main 主循环向后端下发关节命令，并回传机器人状态与故障。hmi_runtime 通过 hmi 通道向 control_runtime 发送 Command，经 status 通道收到 ControlStatus；control_runtime 通过 control 通道向 driver_runtime 发送 ControlCmd，经 state 通道收到 RobotData。日志落盘、策略准备等在后台线程执行。核心进程由机型启动脚本 run_linglong.sh、run_g1.sh 启动，实机由 systemd 服务启动。driver 后端为 MuJoCo 仿真或 whole_body 实机（电机、IMU），二选一。</desc>
+<defs><style>
+text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "PingFang SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif; }
+</style>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#286fbb"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#c65656"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#368361"/></marker>
+<marker id="dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#486375"/></marker>
+<marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#8a98a7"/></marker>
+</defs>
+<rect width="1080" height="520" fill="#ffffff"/>
+<rect x="20" y="20" width="216" height="480" rx="16" fill="#f4f6f8" stroke="#8393a3" stroke-width="1.8"/>
+<text x="128" y="50" font-size="17" font-weight="700" text-anchor="middle" fill="#172635">操作客户端</text>
+<rect x="34" y="68" width="188" height="54" rx="10" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="128" y="90" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">终端</text>
+<text x="128" y="109" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">hmi_tui</text>
+<rect x="34" y="132" width="188" height="54" rx="10" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="128" y="154" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">网页、App</text>
+<text x="128" y="173" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">浏览器、Android</text>
+<rect x="34" y="196" width="188" height="54" rx="10" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="128" y="218" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">手柄</text>
+<text x="128" y="237" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">hmi_gamepad</text>
+<rect x="34" y="260" width="188" height="54" rx="10" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="128" y="282" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">语音、Agent</text>
+<text x="128" y="301" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">MCP 客户端</text>
+<rect x="34" y="324" width="188" height="54" rx="10" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="128" y="346" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">ROS 2 导航</text>
+<text x="128" y="365" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">速度桥接、机体 TF</text>
+<text x="128" y="414" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">各自连接操作服务，可独立</text>
+<text x="128" y="433" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">启动、退出和重连</text>
+<text x="128" y="462" font-size="12.5" font-weight="500" text-anchor="middle" fill="#172635">同一时间只有一个客户端</text>
+<text x="128" y="481" font-size="12.5" font-weight="500" text-anchor="middle" fill="#172635">持有控制权</text>
+<rect x="330" y="20" width="500" height="480" rx="16" fill="#e8f3fb" stroke="#4e8fbb" stroke-width="1.8"/>
+<text x="350" y="50" font-size="17" font-weight="700" text-anchor="start" fill="#172635">核心进程</text>
+<text x="430" y="50" font-size="13" font-weight="400" text-anchor="start" fill="#536779">常驻运行，启动后保持 POWER_OFF</text>
+<rect x="350" y="66" width="460" height="88" rx="12" fill="#eff8f2" stroke="#4b9270" stroke-width="1.8"/>
+<text x="370" y="94" font-size="17" font-weight="700" text-anchor="start" fill="#172635">hmi_runtime</text>
+<text x="370" y="118" font-size="13" font-weight="400" text-anchor="start" fill="#172635">操作服务 operator_service，唯一的操作入口</text>
+<text x="370" y="139" font-size="13" font-weight="400" text-anchor="start" fill="#536779">身份验证、控制权、请求确认、速度限幅</text>
+<path d="M550 157 V201" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<path d="M610 201 V157" fill="none" stroke="#c65656" stroke-width="2.4" marker-end="url(#red)"/>
+<text x="540" y="183.5" font-size="13" font-weight="500" text-anchor="end" fill="#172635">Command（hmi 通道）</text>
+<text x="620" y="183.5" font-size="13" font-weight="500" text-anchor="start" fill="#172635">ControlStatus（status 通道）</text>
+<rect x="350" y="204" width="460" height="116" rx="12" fill="#f5f9ff" stroke="#4688c2" stroke-width="1.8"/>
+<text x="370" y="232" font-size="17" font-weight="700" text-anchor="start" fill="#172635">control_runtime</text>
+<text x="370" y="256" font-size="13" font-weight="400" text-anchor="start" fill="#172635">behavior_manager</text>
+<text x="370" y="277" font-size="13" font-weight="400" text-anchor="start" fill="#536779">状态机、安全检查、策略调度</text>
+<rect x="610" y="218" width="184" height="24" rx="12" fill="#ffffff" stroke="#8aa9c2" stroke-width="1.3"/>
+<text x="702" y="234.5" font-size="12.5" font-weight="400" text-anchor="middle" fill="#172635">control_main 控制循环</text>
+<rect x="610" y="248" width="184" height="24" rx="12" fill="#ffffff" stroke="#8aa9c2" stroke-width="1.3"/>
+<text x="702" y="264.5" font-size="12.5" font-weight="400" text-anchor="middle" fill="#172635">rl_infer 策略推理</text>
+<rect x="610" y="278" width="184" height="24" rx="12" fill="#ffffff" stroke="#8aa9c2" stroke-width="1.3"/>
+<text x="702" y="294.5" font-size="12.5" font-weight="400" text-anchor="middle" fill="#172635">motion_planner 规划器</text>
+<path d="M550 323 V367" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<path d="M610 367 V323" fill="none" stroke="#c65656" stroke-width="2.4" marker-end="url(#red)"/>
+<text x="540" y="349.5" font-size="13" font-weight="500" text-anchor="end" fill="#172635">ControlCmd（control 通道）</text>
+<text x="620" y="349.5" font-size="13" font-weight="500" text-anchor="start" fill="#172635">RobotData（state 通道）</text>
+<rect x="350" y="370" width="460" height="88" rx="12" fill="#ffffff" stroke="#668093" stroke-width="1.8"/>
+<text x="370" y="398" font-size="17" font-weight="700" text-anchor="start" fill="#172635">driver_runtime</text>
+<text x="370" y="422" font-size="13" font-weight="400" text-anchor="start" fill="#172635">向后端下发关节命令</text>
+<text x="370" y="443" font-size="13" font-weight="400" text-anchor="start" fill="#536779">回传机器人状态与故障</text>
+<rect x="610" y="402" width="184" height="24" rx="12" fill="#ffffff" stroke="#8aa9c2" stroke-width="1.3"/>
+<text x="702" y="418.5" font-size="12.5" font-weight="400" text-anchor="middle" fill="#172635">driver_main 主循环</text>
+<rect x="350" y="466" width="52" height="24" rx="12" fill="#ffffff" stroke="#8aa9c2" stroke-width="1.3"/>
+<text x="376" y="482.5" font-size="12.5" font-weight="400" text-anchor="middle" fill="#172635">线程</text>
+<text x="412" y="482.5" font-size="12.5" font-weight="400" text-anchor="start" fill="#536779">日志落盘、策略准备等在后台线程执行</text>
+<path d="M240 110 H346" fill="none" stroke="#368361" stroke-width="2.4" marker-start="url(#green)" marker-end="url(#green)"/>
+<text x="283" y="100" font-size="12.5" font-weight="500" text-anchor="middle" fill="#172635">WebSocket</text>
+<rect x="872" y="20" width="188" height="88" rx="12" fill="#fff5dc" stroke="#c28d2b" stroke-width="1.8"/>
+<text x="966" y="46" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">机型启动脚本</text>
+<text x="966" y="68" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">run_linglong.sh、run_g1.sh</text>
+<text x="966" y="90" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">实机由 systemd 服务启动</text>
+<path d="M868 45 H834" fill="none" stroke="#8a98a7" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#gray)"/>
+<text x="966" y="352" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">driver 后端，二选一</text>
+<rect x="872" y="362" width="188" height="44" rx="12" fill="#f1ebfa" stroke="#9a80b6" stroke-width="1.8"/>
+<text x="966" y="389.5" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">MuJoCo 仿真</text>
+<rect x="872" y="416" width="188" height="56" rx="12" fill="#eef5df" stroke="#88a352" stroke-width="1.8"/>
+<text x="966" y="439" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">whole_body 实机</text>
+<text x="966" y="459" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">电机、IMU</text>
+<path d="M814 384 H868" fill="none" stroke="#486375" stroke-width="2.4" marker-start="url(#dark)" marker-end="url(#dark)"/>
+<path d="M814 444 H868" fill="none" stroke="#486375" stroke-width="2.4" marker-start="url(#dark)" marker-end="url(#dark)"/>
+</svg>
