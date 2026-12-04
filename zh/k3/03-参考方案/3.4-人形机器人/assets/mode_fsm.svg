@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="1080" height="160" viewBox="0 0 1080 160" role="img" aria-labelledby="title desc">
+<title id="title">FSM 模式三进程通信</title>
+<desc id="desc">终端、网页、App、手柄等操作客户端经 WebSocket 连接 hmi_runtime 提供的操作服务。hmi_runtime 通过 hmi 通道向 control_runtime 发送 Command，control_runtime 通过 status 通道回传 ControlStatus。control_runtime 运行 behavior_manager 状态机和 RL 策略推理，通过 control 通道向 driver_runtime 发送 ControlCmd，driver_runtime 通过 state 通道回传 RobotData。driver_runtime 的后端为 MuJoCo 仿真或 whole_body 实机。</desc>
+<defs><style>
+text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "PingFang SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif; }
+</style>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#286fbb"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#c65656"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#368361"/></marker>
+</defs>
+<rect width="1080" height="160" fill="#ffffff"/>
+<rect x="24" y="22" width="150" height="116" rx="12" fill="#f4f6f8" stroke="#8393a3" stroke-width="1.8"/>
+<text x="99" y="63" font-size="17" font-weight="700" text-anchor="middle" fill="#172635">操作客户端</text>
+<text x="99" y="87" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">hmi_tui 终端、网页</text>
+<text x="99" y="107" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">App、手柄</text>
+<rect x="294" y="22" width="140" height="116" rx="12" fill="#eff8f2" stroke="#4b9270" stroke-width="1.8"/>
+<text x="364" y="73" font-size="17" font-weight="700" text-anchor="middle" fill="#172635">hmi_runtime</text>
+<text x="364" y="97" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">操作服务</text>
+<rect x="574" y="22" width="180" height="116" rx="12" fill="#f5f9ff" stroke="#4688c2" stroke-width="1.8"/>
+<text x="664" y="63" font-size="17" font-weight="700" text-anchor="middle" fill="#172635">control_runtime</text>
+<text x="664" y="87" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">behavior_manager</text>
+<text x="664" y="107" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">FSM 状态机、RL 推理</text>
+<rect x="894" y="22" width="162" height="116" rx="12" fill="#ffffff" stroke="#668093" stroke-width="1.8"/>
+<text x="975" y="63" font-size="17" font-weight="700" text-anchor="middle" fill="#172635">driver_runtime</text>
+<text x="975" y="87" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">MuJoCo 仿真</text>
+<text x="975" y="107" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">或 whole_body 实机</text>
+<path d="M178 80 H290" fill="none" stroke="#368361" stroke-width="2.4" marker-start="url(#green)" marker-end="url(#green)"/>
+<text x="234" y="72" font-size="14" font-weight="500" text-anchor="middle" fill="#172635">WebSocket</text>
+<path d="M438 67 H570" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<text x="504" y="59" font-size="14" font-weight="500" text-anchor="middle" fill="#172635">Command</text>
+<text x="504" y="41" font-size="13" font-weight="400" text-anchor="middle" fill="#536779">hmi 通道</text>
+<path d="M570 93 H438" fill="none" stroke="#c65656" stroke-width="2.4" marker-end="url(#red)"/>
+<text x="504" y="112" font-size="14" font-weight="500" text-anchor="middle" fill="#172635">ControlStatus</text>
+<text x="504" y="129" font-size="13" font-weight="400" text-anchor="middle" fill="#536779">status 通道</text>
+<path d="M758 67 H890" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<text x="824" y="59" font-size="14" font-weight="500" text-anchor="middle" fill="#172635">ControlCmd</text>
+<text x="824" y="41" font-size="13" font-weight="400" text-anchor="middle" fill="#536779">control 通道</text>
+<path d="M890 93 H758" fill="none" stroke="#c65656" stroke-width="2.4" marker-end="url(#red)"/>
+<text x="824" y="112" font-size="14" font-weight="500" text-anchor="middle" fill="#172635">RobotData</text>
+<text x="824" y="129" font-size="13" font-weight="400" text-anchor="middle" fill="#536779">state 通道</text>
+</svg>
