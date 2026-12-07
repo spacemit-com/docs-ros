@@ -17,7 +17,7 @@
     <rect x="24" y="150" width="976" height="206" rx="10" fill="#f0f7f2" stroke="#2f8a57" stroke-opacity="0.35" stroke-width="1.2"/>
     <path d="M34 150 H142 V356 H34 Q24 356 24 346 V160 Q24 150 34 150 Z" fill="#2f8a57" fill-opacity="0.12"/>
     <text x="83.0" y="251.0" font-size="16" font-weight="700" fill="#2f8a57" text-anchor="middle">Game service</text>
-    <text x="83.0" y="272.0" font-size="12.5" font-weight="400" fill="#6b7280" text-anchor="middle">dice-arena serve</text>
+    <text x="83.0" y="272.0" font-size="12.5" font-weight="400" fill="#6b7280" text-anchor="middle">Game service script</text>
     <path d="M572.0 112.0 L572.0 160.0" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#control)"/>
     <text x="582.0" y="140.0" font-size="13.5" font-weight="400" fill="#374151" text-anchor="start">HTTP</text>
     <rect x="371.5" y="160" width="401.0" height="54" rx="8" fill="#ffffff" stroke="#2f8a57" stroke-opacity="0.75" stroke-width="1.5"/>
