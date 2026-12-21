@@ -20,7 +20,8 @@ ROS2_LXQT currently provides two image formats:
 
 ## Download
 
-Link: [ROS2_LXQT Image](https://archive.spacemit.com/ros2/bianbu-ros-images/v1.5/ROS2_LXQT-v1.5rc3-20251107.zip)
+- For the ROS 2 tutorials, download [ROS2_LXQT V1.5](https://archive.spacemit.com/ros2/bianbu-ros-images/v1.5/ROS2_LXQT-v1.5-20251216.zip).
+- For [Robot SDK Vision](./faqs.md#robot-sdk-vision), select a [K1 Bianbu 2.3 image](https://archive.spacemit.com/image/k1/version/bianbu/) for your board and boot mode.
 
 ## Flashing
 
