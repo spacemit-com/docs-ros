@@ -56,7 +56,7 @@ slug: /08_FAQ
 
 ### 如何在 K1 上编译 Vision？
 
-使用 [Bianbu 2.3](./image.md)。按[《构建编译》第 2 节](../k3/02-快速入门/2.3-构建编译.md)获取 SDK 源码后，在 SDK 根目录执行以下命令。运行 `lunch` 时选择 K1 目标，例如 `k1-muse-pipro-minimal`。按提示安装缺少的依赖。
+建议使用 [Bianbu 2.3.5](./image.md)。按[《构建编译》第 2 节](../k3/02-快速入门/2.3-构建编译.md)获取 SDK 源码后，在 SDK 根目录执行以下命令。运行 `lunch` 时选择 K1 目标，例如 `k1-muse-pipro-minimal`。按提示安装缺少的依赖。
 
 ```bash
 sudo apt update
