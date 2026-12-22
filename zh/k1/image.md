@@ -19,8 +19,8 @@ sidebar_position: 2
 
 ## 下载
 
-- ROS 2 教程使用 [ROS2_LXQT V1.5](https://archive.spacemit.com/ros2/bianbu-ros-images/v1.5/ROS2_LXQT-v1.5-20251216.zip)。
-- [Robot SDK Vision](./faqs.md#robot-sdk-vision) 使用 [K1 Bianbu 2.3](https://archive.spacemit.com/image/k1/version/bianbu/)，请根据开发板和启动方式选择镜像。
+- ROS 2 基础教程使用 [ROS2_LXQT V1.5](https://archive.spacemit.com/ros2/bianbu-ros-images/v1.5/ROS2_LXQT-v1.5-20251216.zip)。
+- Robot SDK 开发推荐使用 [K1 Bianbu 2.3.5](https://archive.spacemit.com/image/k1/version/bianbu/v2.3.5/)，请根据开发板和启动方式选择镜像。
 
 ## 刷机
 

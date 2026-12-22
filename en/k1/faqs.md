@@ -47,7 +47,7 @@ If the prompt `Please install all available updates for your release before upgr
 
 ### How do I build Vision on K1?
 
-Use [Bianbu 2.3](./image.md). Get the SDK source as described in [section 2 of Building and Compilation](../k3/02-快速入门/2.3-构建编译.md), then run the following commands from the SDK root. In the `lunch` menu, select a K1 target such as `k1-muse-pipro-minimal`. Install any missing dependencies when prompted.
+We recommend [Bianbu 2.3.5](./image.md). Get the SDK source as described in [section 2 of Building and Compilation](../k3/02-快速入门/2.3-构建编译.md), then run the following commands from the SDK root. In the `lunch` menu, select a K1 target such as `k1-muse-pipro-minimal`. Install any missing dependencies when prompted.
 
 ```bash
 sudo apt update
