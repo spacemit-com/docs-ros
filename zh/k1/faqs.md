@@ -56,31 +56,57 @@ slug: /08_FAQ
 
 ### 如何在 K1 上编译 Vision？
 
-建议使用 [Bianbu 2.3.5](./image.md)。按[《构建编译》第 2 节](../k3/02-快速入门/2.3-构建编译.md)获取 SDK 源码后，在 SDK 根目录执行以下命令。运行 `lunch` 时选择 K1 目标，例如 `k1-muse-pipro-minimal`。按提示安装缺少的依赖。
+建议使用 [Bianbu 2.3.5 或更新版本](./image.md)。按[《构建编译》第 2 节](../k3/02-快速入门/2.3-构建编译.md)获取最新 SDK（含 Vision）源码。在 SDK 根目录执行，`mm` 会自动检测并安装所需系统依赖：
 
 ```bash
 sudo apt update
 source build/envsetup.sh
-lunch
+lunch  # 选择 K1 目标，例如 k1-muse-pipro-minimal
 cd components/model_zoo/vision
 mm
 ```
 
-K1 的 Vision Python 接口使用 `numpy>=1.26,<2` 和系统提供的 `opencv-spacemit`。在 Vision 目录创建虚拟环境。
+默认仅构建 C++，示例程序安装至 `output/staging/bin`。新终端运行 C++ 示例前，需在 SDK 根目录执行 `source build/envsetup.sh`，再进入 Vision 组件目录。
 
-安装时将示例文件名替换为本次 `mm` 生成的带 `+k1` 的 wheel 文件名。以下以 CPython 3.12 为例。
+### Python 环境（可选）
+
+仅运行 Python 示例时需要执行本节。使用系统 `opencv-spacemit`，无需安装 `opencv-python`。
+
+在 Vision 组件根目录构建 wheel：
 
 ```bash
-sudo apt install python3-venv python3-numpy python3-yaml
-python3 -m venv --system-site-packages .venv
-source .venv/bin/activate
-pyver=$(python3 -E -c 'import sys; print("%d.%d" % sys.version_info[:2])')
-echo "/opt/opencv-spacemit/lib/python${pyver}/dist-packages" > ".venv/lib/python${pyver}/site-packages/vision_k1.pth"
-python3 -E -m pip install src/python/dist/spacemit_vision-0.1.3+k1-cp312-cp312-linux_riscv64.whl
-python3 -E -c 'import numpy, cv2; print(numpy.__version__, numpy.__file__, cv2.__file__)'
+sudo apt install python3-dev python3-pybind11 python3-setuptools
+
+cmake -S . -B build-python -DCMAKE_BUILD_TYPE=Release \
+    -DBUILD_PYTHON_BINDINGS=ON \
+    -DBUILD_PYTHON_WHEEL=ON \
+    -DPython3_EXECUTABLE=/usr/bin/python3
+
+cmake --build build-python --target python_wheel -j4
 ```
 
-如果 `PYTHONPATH` 中还有其他版本的 NumPy，运行示例时也使用 `python3 -E`。
+创建虚拟环境并安装 wheel：
+
+```bash
+sudo apt install python3-numpy python3-yaml
+sudo apt install python3-venv
+/usr/bin/python3 -m venv --system-site-packages .venv
+source .venv/bin/activate
+pyver=$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')
+echo "import sys; sys.path.insert(0, '/opt/opencv-spacemit/lib/python${pyver}/dist-packages')" > ".venv/lib/python${pyver}/site-packages/vision_opencv.pth"
+
+# 替换为本次生成的 +k1 wheel 文件名
+python3 -m pip install --force-reinstall --no-deps \
+    src/python/dist/spacemit_vision-0.1.3+k1-cp312-cp312-linux_riscv64.whl
+python3 -c 'import cv2, numpy; from spacemit_vision import extension_available; assert cv2.__file__.startswith("/opt/opencv-spacemit/"); assert extension_available(); print(cv2.__file__, numpy.__version__)'
+```
+
+注意：
+
+- K1 使用 NumPy `>=1.26,<2` 和 `+k1` wheel。
+- K1 旧镜像若无法安装 `python3-venv`，且系统已有 pip，可跳过该软件包的安装，用 `/usr/bin/python3 -m venv --system-site-packages --without-pip .venv` 创建虚拟环境。激活后继承系统 pip，仍使用 `python3 -m pip` 安装 wheel。
+- 运行 Python 示例前激活虚拟环境。若 `PYTHONPATH` 存在其他版本的 NumPy，建议使用 `python3 -E`；用户目录中的包导致冲突时可使用 `python3 -s`。
+- 若旧构建缓存启用了 Python，可执行 `mm -DBUILD_PYTHON_BINDINGS=OFF -DBUILD_PYTHON_WHEEL=OFF` 恢复纯 C++ 构建。
 
 模型下载和示例运行方法见[《目标检测》第 3 节](../k3/04-AI与算法/4.2-视觉/4.2.1-目标检测.md)。
 
