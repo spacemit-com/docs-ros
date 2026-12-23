@@ -5,10 +5,6 @@ slug: /06_Robot_development/6.4_Robot_Application_Module/6.4.3_SLAM_And_Navigati
 
 # VSLAM（SVO 系列）
 
-```
-最新版本：2025/09/12
-```
-
 ## 功能简介
 
 本示例基于 SVO-PRO 系列中的 VO_MONO 模块，实现单目视觉里程计（VSLAM）功能，具备实时跟踪、位姿估计与轨迹恢复能力。该模块适用于资源受限设备中的定位建图任务，可接入 EuRoC 数据集进行测试。

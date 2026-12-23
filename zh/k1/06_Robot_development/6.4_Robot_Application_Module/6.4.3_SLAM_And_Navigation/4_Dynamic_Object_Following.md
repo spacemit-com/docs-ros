@@ -5,10 +5,6 @@ slug: /06_Robot_development/6.4_Robot_Application_Module/6.4.3_SLAM_And_Navigati
 
 # 动态跟随目标
 
-```
-最新版本：2025/09/12
-```
-
 ## 简介
 
 本示例演示在搭载了 SpacemiT RISC-V 的实际机器人小车上，通过相机 AI 视觉检测人像并实现 Navigation2 动态跟随。

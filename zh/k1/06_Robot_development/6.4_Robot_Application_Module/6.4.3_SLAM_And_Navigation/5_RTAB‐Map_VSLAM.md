@@ -5,10 +5,6 @@ slug: /06_Robot_development/6.4_Robot_Application_Module/6.4.3_SLAM_And_Navigati
 
 # 基于RTAB‐Map的VSLAM
 
-```
-最新版本：2025/10/23
-```
-
 ## 简介
 
 RTAB‐Map (Real‐time appearance‐based mapping) 是一种基于外观的闭环检测方法，具有良好的内存管理，以满足处理大场景和在线长周期管理要求。RTAB‐Map集成了视觉和激光雷达SLAM方案，提供了构建三维地图、在未知环境中进行实时定位与导航的一套完整的解决方案。

@@ -5,10 +5,6 @@ slug: /06_Robot_development/6.4_Robot_Application_Module/6.4.1_Robot_Perception/
 
 # 人体姿态检测
 
-```
-最新版本：2025/09/12
-```
-
 ## YOLOv8-Pose 模型简介
 
 `YOLOv8-Pose` 是 Ultralytics YOLOv8 系列中的 **姿态估计（Pose Estimation）** 模型，专用于检测人体关键点（如头部、肩膀、膝盖等）的位置。它基于 YOLOv8 的目标检测架构扩展，实现了快速且精确的 2D 姿态估计功能，适用于智能安防、体育分析、人机交互、机器人等应用场景。
