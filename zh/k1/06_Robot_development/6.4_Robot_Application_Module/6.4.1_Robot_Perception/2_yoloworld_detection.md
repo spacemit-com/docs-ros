@@ -5,10 +5,6 @@ slug: /06_Robot_development/6.4_Robot_Application_Module/6.4.1_Robot_Perception/
 
 # YOLO-World 物体检测
 
-```
-最新版本：2025/09/12
-```
-
 ## YOLO-World 模型简介
 
 YOLO-World 是腾讯 AI Lab（AI 实验室）提出的一种实时 开放词汇（Open-Vocabulary）零样本物体检测 模型，首次发表于 2024 年初，它基于快速高效的 YOLO 系列（尤其是 Ultralytics 的 YOLOv8）架构，并结合了视觉–语言（Vision-Language）融合技术，实现无需针对每个类别单独训练即可检测任意描述的对象

@@ -5,10 +5,6 @@ slug: /06_Robot_development/6.4_Robot_Application_Module/6.4.1_Robot_Perception/
 
 # YOLOE 物体检测
 
-```
-最新版本：2025/09/12
-```
-
 ## YOLOE 简介
 
 [YOLOE (Real-Time Seeing Anything)](https://arxiv.org/html/2503.07465v1) 是零样本、可提示 YOLO 模型的一项新进展，专为 **开放词汇表** 检测和分割而设计。 与之前仅限于固定类别的 YOLO 模型不同，YOLOE 使用文本、图像或内部词汇表提示，从而能够实时检测任何对象类别。 YOLOE 基于 YOLOv10 构建，并受到 [YOLO-World](https://docs.ultralytics.com/zh/models/yolo-world/) 的启发，以最小的速度和准确性影响实现了 **最先进的零样本性能**。

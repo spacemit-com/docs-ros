@@ -86,14 +86,14 @@ Run the following command to start the **yolov6 vision inference node**. This no
 
   ```shell
   source /opt/bros/humble/setup.bash
-  ros2 launch br_perception infer_video.launch.py config_path:='config/detection/yolov6.yaml' sub_image_topic:='/image_raw' publish_result_img:='true' result_topic:='/inference_result'
+  ros2 launch rdk_perception infer_video.launch.py config_path:='config/detection/yolov6.yaml' sub_image_topic:='/image_raw' publish_result_img:='true' result_topic:='/inference_result'
   ```
 
 - Launch the visualization node in **Terminal 2** by running:
 
   ```shell
   source /opt/bros/humble/setup.bash
-  ros2 launch br_visualization websocket_cpp.launch.py image_topic:='/result_img'
+  ros2 launch rdk_visualization websocket_cpp.launch.py image_topic:='/result_img'
   ```
 
   Example output:
@@ -162,13 +162,13 @@ Run the following command to start **Navigation2** in `follow_point` mode. This 
 
 ```shell
 source /opt/bros/humble/setup.bash
-ros2 launch br_navigation nav2_follow_point.launch.py
+ros2 launch rdk_navigation nav2_follow_point.launch.py
 ```
 
 You can adjust the follow distance by modifying the `distance` parameter in the behavior tree file. The default value is **0.5 m**, which is the minimum distance the robot maintains from the center of the target:
 
 ```
-/opt/bros/humble/share/br_navigation/config/behavior_trees/follow_point.xml
+/opt/bros/humble/share/rdk_navigation/config/behavior_trees/follow_point.xml
 ```
 
 Example:
@@ -206,7 +206,7 @@ The Nanotrack model requires initialization using the person bounding box detect
 
   ```shell
   source /opt/bros/humble/setup.bash
-  ros2 launch br_perception infer_video.launch.py config_path:='config/detection/yolov6.yaml' sub_image_topic:='/image_raw' publish_result_img:='true' result_topic:='/inference_result_for_nanotrack'
+  ros2 launch rdk_perception infer_video.launch.py config_path:='config/detection/yolov6.yaml' sub_image_topic:='/image_raw' publish_result_img:='true' result_topic:='/inference_result_for_nanotrack'
   ```
 
 - Run the following command to launch the Nanotrack visual tracking node:
@@ -234,7 +234,7 @@ The Nanotrack model requires initialization using the person bounding box detect
 
   This node takes the bounding box data from the AI vision module, calculates the target person’s position, updates the robot’s navigation goal, and also visualizes the follow target in **rviz2**.
 
-  > Refer to the **[Solution 1: yolov6 Detection & Follow](#solution-1-yolov6-detection--follow)** section for **adjusting target position estimation parameters**. The configuration methods remain consistent and won't be repeated here.
+  > Refer to the **[§3 Usage Guide · Solution 1: yolov6 Detection & Follow](#solution-1-yolov6-detection--follow)** section for **adjusting target position estimation parameters**. The configuration methods remain consistent and won't be repeated here.
 
 **Step 3: Launch navigation2 Dynamic Target Following**
 
@@ -242,10 +242,10 @@ The Nanotrack model requires initialization using the person bounding box detect
 
   ```shell
   source /opt/bros/humble/setup.bash
-  ros2 launch br_navigation nav2_follow_point.launch.py
+  ros2 launch rdk_navigation nav2_follow_point.launch.py
   ```
 
-  > Refer to the **[Solution 1: yolov6 Detection & Follow](#solution-1-yolov6-detection--follow)** section for **adjusting the following distance parameter configuration**. The setup process remains identical and won't be repeated here.
+  > Refer to the **[§3 Usage Guide · Solution 1: yolov6 Detection & Follow](#solution-1-yolov6-detection--follow)** section for **adjusting the following distance parameter configuration**. The setup process remains identical and won't be repeated here.
 
 #### Solution 3: ByteTrack Following
 
@@ -290,16 +290,29 @@ This solution uses **ByteTrack** for tracking. It requires running a YOLO person
 
   > **Note**: If a person leaves the camera’s field of view and later re-enters, the ID will change.
 
+**Step 2: Launch Dynamic Target Position Update Node**
+
+- Open a new terminal and run the following command to start the node that updates the dynamic follow target:
+
+  ```shell
+  source /opt/bros/humble/setup.bash
+  ros2 launch nav_goal_send goal_update_follow_point.launch.py
+  ```
+
+  This node takes the bounding box data from the AI vision module, calculates the target person’s position, updates the robot’s navigation goal, and visualizes the follow target in **rviz2**.
+
+  > Refer to **[§3 Usage Guide · Solution 1: yolov6 Detection & Follow](#solution-1-yolov6-detection--follow)** for **adjusting target position estimation parameters**.
+
 **Step 3: Launch navigation2 Dynamic Target Following**
 
 - Run the following command to start Navigation2 in **follow_point** mode, which will continuously track and follow the target position detected by the camera:
 
   ```shell
   source /opt/bros/humble/setup.bash
-  ros2 launch br_navigation nav2_follow_point.launch.py
+  ros2 launch rdk_navigation nav2_follow_point.launch.py
   ```
 
-  > Refer to the **[Solution 1: yolov6 Detection & Follow](#solution-1-yolov6-detection--follow)** section for **adjusting the following distance parameter configuration**. The setup process remains identical and won't be repeated here.
+  > Refer to the **[§3 Usage Guide · Solution 1: yolov6 Detection & Follow](#solution-1-yolov6-detection--follow)** section for **adjusting the following distance parameter configuration**. The setup process remains identical and won't be repeated here.
 
 #### Solution 4: YOLOv8Pose Following
 
@@ -429,21 +442,21 @@ For every different camera tilt angle you must re-calibrate the camera extrinsic
 
   ```shell
   source /opt/bros/humble/setup.bash
-  ros2 launch br_navigation nav2_follow_point.launch.py
+  ros2 launch rdk_navigation nav2_follow_point.launch.py
   ```
 
   > Refer to the **Solution 1: yolov6 Detection & Follow** section for **adjusting the following distance parameter configuration**. The setup process remains identical and won't be repeated here.
 
 ### Visualize Dynamic Following on the PC
 
-After starting any of the [AI detection & tracking](#detection-tracking--position-estimation) solutions, ou can visualize the dynamic following on a PC using **rviz2** in real time.
+After starting any of the [Detection, Tracking & Position Estimation](#detection-tracking--position-estimation) solutions, ou can visualize the dynamic following on a PC using **rviz2** in real time.
 
 - Open **a new terminal** on the PC and run the following commands to launch **rviz2**:
 
   ```shell
   source /opt/ros/humble/setup.bash
   source ~/ros2_demo_ws/install/setup.bash
-  ros2 launch br_visualization display_navigation.launch.py
+  ros2 launch rdk_visualization display_navigation.launch.py
   ```
 
 - As shown below, click **Add** → choose **Marker** under the `/visualization_marker` topic.
