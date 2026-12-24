@@ -8,4 +8,5 @@ slug: /k3/reference-solutions/lerobot
 - [3.3.1 LeRobot Real-World Training and Inference](3.3.1-真机训练推理.md)
 - [3.3.2 LeRobot Simulation Training and Inference](3.3.2-仿真训练推理.md)
 - [3.3.3 LeRobot ONNX Deployment Guide](3.3.3-ONNX部署指南.md)
-- [3.3.4 Dice Game](3.3.4-摇骰子游戏.md)
+- [3.3.4 Nero Dice Application](3.3.4-摇骰子应用.md)
+- [3.3.5 Linksee Depth Vision Grasping](3.3.5-深度视觉抓取.md)
