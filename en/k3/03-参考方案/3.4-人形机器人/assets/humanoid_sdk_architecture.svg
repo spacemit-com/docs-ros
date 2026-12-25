@@ -1,0 +1,199 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1450" viewBox="0 0 2100 1450" role="img" aria-labelledby="title desc">
+<title id="title">SpaceMIT Humanoid SDK Architecture: Unified Operator Entry Point, Asynchronous Policy Control, Multiple Inference Backends, and Simulation and Real-Hardware Paths</title>
+<desc id="desc">The humanoid SDK consists of robot applications, a shared runtime and control layer, and common inference and hardware components. Web, Android, terminal, gamepad, MCP, and ROS 2 navigation clients connect through a unified operator service. HMI, control, and driver are the three core processes. Control calls the RL component, which runs policies through ONNX Runtime or MNN. The driver connects to simulation or real hardware through MuJoCo or whole_body. Policy adapters, background planning, runtime diagnostics, and cross-layer safety mechanisms support multiple robot models.</desc>
+<defs><style>
+text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "WenQuanYi Micro Hei", sans-serif; fill:#172635; }
+.path { fill:#536779; font-size:15px; }
+.note { fill:#536779; font-size:16px; }
+.small { fill:#536779; font-size:14px; }
+</style>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#286fbb"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#c65656"/></marker>
+<marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#8155a3"/></marker>
+<marker id="dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#486375"/></marker>
+<marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#8a98a7"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#368361"/></marker>
+</defs>
+<rect x="15" y="15" width="2070" height="1420" rx="24" fill="#ffffff" stroke="#ccd5df" stroke-width="1.8"/>
+<text x="1050" y="65" font-size="38" font-weight="700" text-anchor="middle">SpaceMIT Humanoid Robot SDK</text>
+<text x="1050" y="98" font-size="18" font-weight="400" text-anchor="middle" class="note">Unified operator interface · asynchronous policy control · multiple inference backends · simulation and hardware</text>
+<g id="application">
+<rect x="395" y="130" width="1655" height="100" rx="15" fill="#fff5dc" stroke="#c28d2b" stroke-width="1.8"/>
+<text x="420" y="164" font-size="20" font-weight="700" text-anchor="start">Robot Application</text>
+<text x="680" y="163" font-size="16" font-weight="400" text-anchor="start" class="path">application/native/humanoid_&lt;robot&gt;</text>
+<text x="2020" y="163" font-size="17" font-weight="500" text-anchor="end">LingLong · G1 · H1_2 · R1 · Qinglong · Tiangong …</text>
+<text x="420" y="194" font-size="15" font-weight="400" text-anchor="start">YAML · ONNX / MNN · action catalogs · URDF / MJCF</text>
+<text x="420" y="215" font-size="15" font-weight="400" text-anchor="start">Hardware calibration · startup and service configuration</text>
+<text x="2020" y="202" font-size="15" font-weight="500" text-anchor="end">Robot-specific parameters stay in the application layer</text>
+</g>
+<path d="M770 230 V260" fill="none" stroke="#8a98a7" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#gray)"/>
+<path d="M1600 230 V260" fill="none" stroke="#8a98a7" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#gray)"/>
+<g id="clients">
+<rect x="50" y="260" width="300" height="950" rx="18" fill="#f4f6f8" stroke="#8393a3" stroke-width="1.8"/>
+<text x="200" y="302" font-size="21" font-weight="700" text-anchor="middle">Operator and Higher-Level Interfaces</text>
+<text x="200" y="331" font-size="15" font-weight="400" text-anchor="middle" class="path">humanoid_common/clients</text>
+<rect x="70" y="365" width="260" height="125" rx="12" fill="#ffffff" stroke="#8d9cab" stroke-width="1.8"/>
+<text x="200" y="399" font-size="20" font-weight="600" text-anchor="middle">Terminal / Web / Android</text>
+<text x="200" y="431" font-size="15" font-weight="400" text-anchor="middle">Standalone clients · state monitoring</text>
+<text x="200" y="467" font-size="18" font-weight="500" text-anchor="middle">Local gamepad</text>
+<rect x="70" y="545" width="260" height="200" rx="12" fill="#ffffff" stroke="#8d9cab" stroke-width="1.8"/>
+<text x="200" y="580" font-size="20" font-weight="600" text-anchor="middle">Voice / External Agent</text>
+<text x="200" y="616" font-size="15" font-weight="400" text-anchor="middle" class="path">omni_agent · model_zoo/llm</text>
+<text x="200" y="646" font-size="14" font-weight="400" text-anchor="middle">Speech recognition · conversation</text>
+<text x="200" y="666" font-size="14" font-weight="400" text-anchor="middle">Speech synthesis</text>
+<text x="200" y="679" font-size="14" font-weight="400" text-anchor="middle">Robot-specific persona and</text>
+<text x="200" y="700" font-size="14" font-weight="400" text-anchor="middle">action allowlist</text>
+<text x="200" y="728" font-size="15" font-weight="500" text-anchor="middle">Outside the real-time loop</text>
+<rect x="70" y="790" width="260" height="80" rx="12" fill="#eaf5ee" stroke="#4d9774" stroke-width="1.8"/>
+<text x="200" y="823" font-size="19" font-weight="600" text-anchor="middle">common MCP client</text>
+<text x="200" y="852" font-size="15" font-weight="400" text-anchor="middle" class="path">perform_action / stop_action</text>
+<path d="M200 745 V790" fill="none" stroke="#368361" stroke-width="2.6" marker-end="url(#green)"/>
+<rect x="70" y="950" width="260" height="150" rx="12" fill="#ffffff" stroke="#8d9cab" stroke-width="1.8"/>
+<text x="200" y="987" font-size="20" font-weight="600" text-anchor="middle">ROS 2 Navigation</text>
+<text x="200" y="1020" font-size="15" font-weight="400" text-anchor="middle">Velocity bridge · body TF</text>
+<text x="200" y="1043" font-size="14" font-weight="400" text-anchor="middle">Connects through</text>
+<text x="200" y="1063" font-size="14" font-weight="400" text-anchor="middle">operator_client</text>
+<text x="200" y="1081" font-size="14" font-weight="400" text-anchor="middle" class="small">middleware/ros2/control/humanoid</text>
+<path d="M330 1025 H372 V830" fill="none" stroke="#368361" stroke-width="2.6"/>
+<text x="200" y="1140" font-size="14" font-weight="500" text-anchor="middle">Clients do not write directly</text>
+<text x="200" y="1160" font-size="14" font-weight="500" text-anchor="middle">to motors or SHM</text>
+</g>
+<g id="common">
+<rect x="395" y="260" width="735" height="950" rx="18" fill="#e8f3fb" stroke="#4e8fbb" stroke-width="1.8"/>
+<text x="762" y="302" font-size="25" font-weight="700" text-anchor="middle">Shared Runtime and Control Layer</text>
+<text x="762" y="331" font-size="16" font-weight="400" text-anchor="middle" class="path">application/native/humanoid_common</text>
+<rect x="425" y="355" width="675" height="130" rx="12" fill="#eff8f2" stroke="#4b9270" stroke-width="1.8"/>
+<text x="450" y="391" font-size="23" font-weight="700" text-anchor="start">hmi_runtime</text>
+<text x="660" y="391" font-size="19" font-weight="600" text-anchor="start">operator_service · unified operator interface</text>
+<text x="450" y="427" font-size="16" font-weight="400" text-anchor="start">Identity / ownership · request lifecycle · velocity timeout</text>
+<text x="450" y="451" font-size="16" font-weight="400" text-anchor="start">Action state and fault feedback</text>
+<text x="450" y="470" font-size="12" font-weight="400" text-anchor="start" class="note">Web / App / TUI / gamepad / MCP / ROS 2 share this service</text>
+<text x="450" y="483" font-size="12" font-weight="400" text-anchor="start" class="note">HMI is a service, not a user interface</text>
+<rect x="425" y="550" width="675" height="270" rx="12" fill="#f5f9ff" stroke="#4688c2" stroke-width="1.8"/>
+<text x="450" y="586" font-size="23" font-weight="700" text-anchor="start">control_runtime</text>
+<text x="450" y="619" font-size="15" font-weight="400" text-anchor="start">behavior_manager: FSM · policy preparation</text>
+<text x="450" y="641" font-size="15" font-weight="400" text-anchor="start">Inference thread · action cache · same-group handoffs</text>
+<rect x="445" y="660" width="635" height="138" rx="10" fill="#ffffff" stroke="#8aa9c2" stroke-width="1.8"/>
+<text x="463" y="687" font-size="16" font-weight="600" text-anchor="start">policy_adapter: references · model selection · joint takeover</text>
+<text x="463" y="714" font-size="16" font-weight="400" text-anchor="start">MJLab · ProtoMotions · SONIC · SuperMimic</text>
+<text x="463" y="740" font-size="14" font-weight="400" text-anchor="start">joint_trajectory · stance_motion · history_actor</text>
+<text x="463" y="764" font-size="12" font-weight="400" text-anchor="start" class="note">Adapters handle policy protocols; manager schedules handoffs</text>
+<text x="463" y="786" font-size="12" font-weight="400" text-anchor="start" class="note">and mode-specific actions</text>
+<rect x="425" y="865" width="675" height="65" rx="10" fill="#e2f3eb" stroke="#4f9475" stroke-width="1.8"/>
+<text x="762" y="893" font-size="21" font-weight="600" text-anchor="middle">transport：SHM / UDP</text>
+<text x="762" y="918" font-size="16" font-weight="400" text-anchor="middle" class="path">RobotData · ControlCmd · ControlStatus · FaultStatus</text>
+<rect x="425" y="985" width="675" height="115" rx="12" fill="#ffffff" stroke="#668093" stroke-width="1.8"/>
+<text x="450" y="1024" font-size="23" font-weight="700" text-anchor="start">driver_runtime</text>
+<text x="450" y="1056" font-size="17" font-weight="400" text-anchor="start">Private DriverBackend factory: mujoco / whole_body</text>
+<text x="450" y="1085" font-size="15" font-weight="400" text-anchor="start" class="note">Backend lifecycle · joint commands · state and device faults</text>
+<rect x="425" y="1130" width="675" height="58" rx="10" fill="#f3f5f8" stroke="#9aa8b6" stroke-width="1.8"/>
+<text x="762" y="1152" font-size="15" font-weight="600" text-anchor="middle">Shared: robot_base · thread scheduling · background logs</text>
+<text x="762" y="1175" font-size="14" font-weight="400" text-anchor="middle" class="note">Non-blocking snapshots · fault recorder · inference and bus diagnostics</text>
+</g>
+<path d="M330 420 H425" fill="none" stroke="#368361" stroke-width="2.6" marker-end="url(#green)"/>
+<path d="M330 830 H372 V451 H425" fill="none" stroke="#368361" stroke-width="2.6" marker-end="url(#green)"/>
+<text x="367" y="704" font-size="14" font-weight="400" text-anchor="middle" class="small" transform="rotate(-90 367 704)">Operator interface</text>
+<path d="M620 485 V550" fill="none" stroke="#286fbb" stroke-width="2.6" marker-end="url(#blue)"/>
+<text x="633" y="524" font-size="15" font-weight="400" text-anchor="start">HMI commands</text>
+<path d="M955 550 V485" fill="none" stroke="#c65656" stroke-width="2.6" marker-end="url(#red)"/>
+<text x="969" y="524" font-size="15" font-weight="400" text-anchor="start">State / faults</text>
+<path d="M620 820 V865" fill="none" stroke="#286fbb" stroke-width="2.6" marker-end="url(#blue)"/>
+<path d="M955 865 V820" fill="none" stroke="#c65656" stroke-width="2.6" marker-end="url(#red)"/>
+<path d="M620 930 V985" fill="none" stroke="#286fbb" stroke-width="2.6" marker-end="url(#blue)"/>
+<text x="635" y="965" font-size="15" font-weight="400" text-anchor="start">Joint commands</text>
+<path d="M955 985 V930" fill="none" stroke="#c65656" stroke-width="2.6" marker-end="url(#red)"/>
+<text x="969" y="965" font-size="15" font-weight="400" text-anchor="start">State / faults</text>
+<g id="rl">
+<rect x="1170" y="260" width="880" height="390" rx="18" fill="#fbeceb" stroke="#bf716b" stroke-width="1.8"/>
+<text x="1610" y="301" font-size="25" font-weight="700" text-anchor="middle">RL Policy Inference Component</text>
+<text x="1610" y="330" font-size="16" font-weight="400" text-anchor="middle" class="path">components/model_zoo/rl</text>
+<rect x="1200" y="350" width="820" height="107" rx="12" fill="#ffffff" stroke="#c58c87" stroke-width="1.8"/>
+<text x="1610" y="385" font-size="23" font-weight="700" text-anchor="middle">PolicyExecutor / rl_service</text>
+<text x="1610" y="411" font-size="14" font-weight="400" text-anchor="middle">model_io · observation assembly · history / feedback</text>
+<text x="1610" y="433" font-size="14" font-weight="400" text-anchor="middle">External tensors · action mapping</text>
+<text x="1610" y="451" font-size="12" font-weight="400" text-anchor="middle" class="note">Shared execution contract; policy YAML selects backend</text>
+<rect x="1200" y="479" width="820" height="42" rx="8" fill="#fff7f6" stroke="#c58c87" stroke-width="1.8"/>
+<text x="1610" y="507" font-size="15" font-weight="500" text-anchor="middle">PolicyModelRuntime: internal model and tensor interface</text>
+<rect x="1200" y="557" width="395" height="70" rx="10" fill="#ffffff" stroke="#c58c87" stroke-width="1.8"/>
+<text x="1397" y="585" font-size="20" font-weight="600" text-anchor="middle">ONNX Runtime  /  .onnx</text>
+<text x="1397" y="613" font-size="18" font-weight="400" text-anchor="middle">CPU / SpaceMIT EP</text>
+<rect x="1625" y="557" width="395" height="70" rx="10" fill="#ffffff" stroke="#c58c87" stroke-width="1.8"/>
+<text x="1822" y="585" font-size="20" font-weight="600" text-anchor="middle">MNN  /  .mnn</text>
+<text x="1822" y="613" font-size="17" font-weight="400" text-anchor="middle">CPU · built in by default; can be disabled</text>
+<path d="M1610 457 V479" fill="none" stroke="#8155a3" stroke-width="2.6" marker-end="url(#purple)"/>
+<path d="M1397 521 V557" fill="none" stroke="#8155a3" stroke-width="2.6" marker-end="url(#purple)"/>
+<path d="M1822 521 V557" fill="none" stroke="#8155a3" stroke-width="2.6" marker-end="url(#purple)"/>
+</g>
+<path d="M1100 599 H1149 V403 H1200" fill="none" stroke="#8155a3" stroke-width="2.6" marker-start="url(#purple)" marker-end="url(#purple)"/>
+<text x="1143" y="511" font-size="14" font-weight="500" text-anchor="middle" transform="rotate(-90 1143 511)">rl_service call</text>
+<text x="1610" y="680" font-size="14" font-weight="400" text-anchor="middle" class="note">backend selects the engine · provider selects its execution provider</text>
+<text x="1610" y="701" font-size="14" font-weight="400" text-anchor="middle" class="note">Supported models must still meet the I/O contract</text>
+<g id="hardware">
+<rect x="1170" y="715" width="540" height="495" rx="18" fill="#eef5df" stroke="#88a352" stroke-width="1.8"/>
+<text x="1440" y="755" font-size="24" font-weight="700" text-anchor="middle">Whole-Body Hardware Backend</text>
+<text x="1440" y="783" font-size="15" font-weight="400" text-anchor="middle" class="path">components/control/whole_body</text>
+<rect x="1190" y="810" width="500" height="155" rx="12" fill="#ffffff" stroke="#8ca65c" stroke-width="1.8"/>
+<text x="1440" y="846" font-size="18" font-weight="600" text-anchor="middle">Hardware aggregation and mapping</text>
+<text x="1440" y="879" font-size="18" font-weight="400" text-anchor="middle">direct · parallel_ankle · table_2d</text>
+<text x="1440" y="912" font-size="14" font-weight="400" text-anchor="middle">Unified joints / SI units · IMU mounting / active-chain transforms</text>
+<text x="1440" y="946" font-size="14" font-weight="400" text-anchor="middle">Command limits · feedback freshness · watchdog · fault latch</text>
+<rect x="1190" y="1010" width="255" height="100" rx="12" fill="#fafff3" stroke="#8ca65c" stroke-width="1.8"/>
+<text x="1317" y="1044" font-size="22" font-weight="600" text-anchor="middle">motor</text>
+<text x="1317" y="1074" font-size="17" font-weight="400" text-anchor="middle">CAN / UART（RS485）</text>
+<text x="1317" y="1098" font-size="14" font-weight="400" text-anchor="middle" class="small">G1 serial and bus diagnostics</text>
+<rect x="1470" y="1010" width="220" height="100" rx="12" fill="#fafff3" stroke="#8ca65c" stroke-width="1.8"/>
+<text x="1580" y="1044" font-size="22" font-weight="600" text-anchor="middle">imu</text>
+<text x="1580" y="1074" font-size="17" font-weight="400" text-anchor="middle">Forsense / HI91</text>
+<text x="1580" y="1098" font-size="14" font-weight="400" text-anchor="middle" class="small">HI91 driver</text>
+<path d="M1317 965 V1010" fill="none" stroke="#486375" stroke-width="2.6" marker-start="url(#dark)" marker-end="url(#dark)"/>
+<path d="M1580 1010 V965" fill="none" stroke="#c65656" stroke-width="2.6" marker-end="url(#red)"/>
+<rect x="1190" y="1155" width="500" height="35" rx="8" fill="#e0ecc8" stroke="#8ca65c" stroke-width="1.8"/>
+<text x="1440" y="1180" font-size="13" font-weight="500" text-anchor="middle">components/peripherals/{motor,imu} → robot hardware</text>
+<path d="M1317 1110 V1155" fill="none" stroke="#486375" stroke-width="2.6" marker-start="url(#dark)" marker-end="url(#dark)"/>
+<path d="M1580 1155 V1110" fill="none" stroke="#c65656" stroke-width="2.6" marker-end="url(#red)"/>
+</g>
+<g id="simulation">
+<rect x="1745" y="715" width="305" height="495" rx="18" fill="#f1ebfa" stroke="#9a80b6" stroke-width="1.8"/>
+<text x="1897" y="755" font-size="24" font-weight="700" text-anchor="middle">Simulation Backend</text>
+<text x="1897" y="783" font-size="15" font-weight="400" text-anchor="middle" class="path">components/simulation/mujoco</text>
+<rect x="1770" y="810" width="255" height="155" rx="12" fill="#ffffff" stroke="#9a80b6" stroke-width="1.8"/>
+<text x="1897" y="848" font-size="22" font-weight="600" text-anchor="middle">mujoco_sim</text>
+<text x="1897" y="885" font-size="18" font-weight="400" text-anchor="middle">Physics stepping · actuators</text>
+<text x="1897" y="920" font-size="18" font-weight="400" text-anchor="middle">Joint / IMU feedback</text>
+<text x="1897" y="946" font-size="13" font-weight="400" text-anchor="middle" class="note">Same upper-layer interface as hardware</text>
+<rect x="1770" y="1020" width="255" height="155" rx="12" fill="#faf7fe" stroke="#9a80b6" stroke-width="1.8"/>
+<text x="1897" y="1057" font-size="22" font-weight="600" text-anchor="middle">MuJoCo scene</text>
+<text x="1897" y="1092" font-size="17" font-weight="400" text-anchor="middle">URDF / MJCF resources</text>
+<text x="1897" y="1125" font-size="14" font-weight="400" text-anchor="middle">PC / K3 · windowed or headless</text>
+<text x="1897" y="1156" font-size="13" font-weight="400" text-anchor="middle" class="note">Physics and rendering are separate</text>
+<path d="M1897 965 V1020" fill="none" stroke="#486375" stroke-width="2.6" marker-start="url(#dark)" marker-end="url(#dark)"/>
+</g>
+<path d="M1100 1031 H1156 V888 H1190" fill="none" stroke="#486375" stroke-width="2.6" marker-start="url(#dark)" marker-end="url(#dark)"/>
+<text x="1149" y="981" font-size="14" font-weight="500" text-anchor="middle" transform="rotate(-90 1149 981)">whole_body</text>
+<path d="M1100 1068 H1140 V1242 H1730 V888 H1770" fill="none" stroke="#486375" stroke-width="2.6" marker-start="url(#dark)" marker-end="url(#dark)"/>
+<text x="1510" y="1234" font-size="15" font-weight="500" text-anchor="middle" class="note">driver.backend: mujoco</text>
+<g id="boundaries">
+<rect x="50" y="1280" width="580" height="105" rx="12" fill="#f6f8fa" stroke="#a1adba" stroke-width="1.8"/>
+<text x="75" y="1316" font-size="18" font-weight="600" text-anchor="start">Sim2Sim: simplified control path</text>
+<text x="75" y="1346" font-size="15" font-weight="400" text-anchor="start">driver + control_sim2sim_runtime → PolicyExecutor</text>
+<text x="75" y="1372" font-size="13" font-weight="400" text-anchor="start" class="note">No HMI / FSM / policy_adapter; not real-hardware acceptance</text>
+<rect x="660" y="1280" width="650" height="105" rx="12" fill="#f6f8fa" stroke="#a1adba" stroke-width="1.8"/>
+<text x="685" y="1316" font-size="18" font-weight="600" text-anchor="start">Cross-Layer Safety and State Feedback</text>
+<text x="685" y="1346" font-size="14" font-weight="400" text-anchor="start">Ownership / command timeout → state / action age</text>
+<text x="685" y="1372" font-size="13" font-weight="400" text-anchor="start" class="note">→ hardware protection · whole_body abstracts hardware and safety</text>
+<rect x="1340" y="1280" width="710" height="105" rx="12" fill="#f6f8fa" stroke="#a1adba" stroke-width="1.8"/>
+<text x="1365" y="1316" font-size="18" font-weight="600" text-anchor="start">SONIC Planned Walking</text>
+<text x="1365" y="1346" font-size="14" font-weight="400" text-anchor="start">Planner thread generates references from velocity · tracker reads latest snapshot</text>
+<text x="1365" y="1372" font-size="12" font-weight="400" text-anchor="start" class="note">Blend late results; drop expired results · scheduling / affinity in robot YAML</text>
+</g>
+<path d="M60 1412 H90" fill="none" stroke="#286fbb" stroke-width="2.6" marker-end="url(#blue)"/>
+<text x="100" y="1418" font-size="14" font-weight="400" text-anchor="start">Control command</text>
+<path d="M225 1412 H255" fill="none" stroke="#c65656" stroke-width="2.6" marker-end="url(#red)"/>
+<text x="265" y="1418" font-size="14" font-weight="400" text-anchor="start">State feedback</text>
+<path d="M390 1412 H420" fill="none" stroke="#8155a3" stroke-width="2.6" marker-start="url(#purple)" marker-end="url(#purple)"/>
+<text x="430" y="1418" font-size="14" font-weight="400" text-anchor="start">Component call</text>
+<path d="M555 1412 H585" fill="none" stroke="#8a98a7" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#gray)"/>
+<text x="595" y="1418" font-size="14" font-weight="400" text-anchor="start">Configuration injection</text>
+<text x="2030" y="1418" font-size="12" font-weight="400" text-anchor="end" class="note">Unified interface · multi-robot · multiple backends · simulation / hardware</text>
+</svg>
