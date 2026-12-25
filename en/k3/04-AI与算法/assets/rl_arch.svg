@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="1360" height="1306" viewBox="0 0 1360 1306" role="img" aria-labelledby="title desc">
+<title id="title">RL policy inference component architecture</title>
+<desc id="desc">The policy YAML and model files are provided by the robot model repository, and one YAML can declare multiple policies. At initialization, LoadPolicyConfigFromYaml loads and validates the configuration by policy name; the returned exec_cfg is passed to PolicyExecutor Init to load the model, while upper-layer parameters such as kp, kd, and command_init are used by the upper-layer application. Each inference cycle, the upper-layer application writes robot state and velocity commands, custom scalars or arrays, and external inputs. The executor performs three steps: observation assembly (AssembleObs) computes observation terms by segment, optionally with flat_history or frame_history, and concatenates the segments into an observation vector; model inference (Infer) binds input sources and output purposes by tensor name declared in model_io, with ONNX Runtime (CPU or SpaceMIT EP) or MNN (CPU) as the inference backend, feeds outputs back to the next frame's inputs as feedback, and optionally clips and smooths the action output; joint mapping (MapActionToTargetPos) scales the action, adds the default positions, and writes the target positions according to action_joint_index. The upper-layer application reads joint target positions and expose outputs. Supporting tools include functional tests, backend tests, and performance benchmarks.</desc>
+<defs><style>
+text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "PingFang SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif; }
+</style>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#286fbb"/></marker>
+<marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#8a98a7"/></marker>
+<marker id="purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#8155a3"/></marker>
+</defs>
+<rect width="1360" height="1306" fill="#ffffff"/>
+<rect x="12" y="12" width="1336" height="1282" rx="22" fill="#ffffff" stroke="#ccd5df" stroke-width="1.6"/>
+<text x="680" y="62" font-size="34" font-weight="700" text-anchor="middle" fill="#172635">RL Policy Inference Component</text>
+<text x="680" y="93" font-size="17" font-weight="400" text-anchor="middle" fill="#536779">Decoupled from robot model: observation assembly, model I/O, inference backend, and action mapping are all configured by policy YAML</text>
+<g id="config">
+<rect x="30" y="116" width="1300" height="118" rx="16" fill="#fff5dc" stroke="#c28d2b" stroke-width="1.8"/>
+<text x="54" y="166" font-size="20" font-weight="700" text-anchor="start" fill="#172635">Policies and models</text>
+<text x="54" y="192" font-size="14" font-weight="400" text-anchor="start" fill="#536779">From the robot model repository</text>
+<rect x="304" y="134" width="400" height="82" rx="10" fill="#ffffff" stroke="#c9a45a" stroke-width="1.5"/>
+<text x="504" y="161" font-size="18" font-weight="600" text-anchor="middle" fill="#172635">Policy YAML</text>
+<text x="504" y="183" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">rl_policy.onnx_infer.policies.&lt;name&gt;</text>
+<text x="504" y="204" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">Segments, model_io, runtime, action mapping, kp / kd</text>
+<text x="722" y="182" font-size="20" font-weight="500" text-anchor="middle" fill="#536779">+</text>
+<rect x="740" y="134" width="316" height="82" rx="10" fill="#ffffff" stroke="#c9a45a" stroke-width="1.5"/>
+<text x="898" y="161" font-size="18" font-weight="600" text-anchor="middle" fill="#172635">Model files</text>
+<text x="898" y="184" font-size="16" font-weight="400" text-anchor="middle" fill="#172635">.onnx or .mnn</text>
+<text x="898" y="205" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">Path set by model_path</text>
+<text x="1215" y="170" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">One YAML, multiple policies</text>
+<text x="1215" y="192" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">Loaded and switched by name</text>
+</g>
+<path d="M680 234 V282" fill="none" stroke="#8a98a7" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#gray)"/>
+<text x="694" y="263" font-size="14" font-weight="400" text-anchor="start" fill="#536779">yaml_path, policy_name, robot_dir</text>
+<g id="inputs">
+<rect x="30" y="284" width="230" height="878" rx="16" fill="#f4f6f8" stroke="#8393a3" stroke-width="1.8"/>
+<text x="145" y="322" font-size="21" font-weight="700" text-anchor="middle" fill="#172635">Inputs</text>
+<text x="145" y="346" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">Written by the upper layer</text>
+<rect x="44" y="494" width="202" height="66" rx="10" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="145" y="521" font-size="14" font-weight="600" text-anchor="middle" fill="#172635">Robot state &amp; velocity cmd</text>
+<text x="145" y="544" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">AssembleObs arguments</text>
+<rect x="44" y="574" width="202" height="84" rx="10" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="145" y="601" font-size="15" font-weight="600" text-anchor="middle" fill="#172635">Custom scalars / arrays</text>
+<text x="145" y="623" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">SetCustomScalar</text>
+<text x="145" y="643" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">SetCustomArray</text>
+<rect x="44" y="854" width="202" height="66" rx="10" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="145" y="881" font-size="16" font-weight="600" text-anchor="middle" fill="#172635">external inputs</text>
+<text x="145" y="904" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">SetModelInput</text>
+</g>
+<g id="outputs">
+<rect x="1100" y="284" width="230" height="878" rx="16" fill="#f4f6f8" stroke="#8393a3" stroke-width="1.8"/>
+<text x="1215" y="322" font-size="21" font-weight="700" text-anchor="middle" fill="#172635">Outputs</text>
+<text x="1215" y="346" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">Read by the upper layer</text>
+<rect x="1114" y="364" width="202" height="64" rx="10" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="1215" y="390" font-size="15" font-weight="600" text-anchor="middle" fill="#172635">Upper-layer parameters</text>
+<text x="1215" y="412" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">kp / kd, command_init, etc.</text>
+<rect x="1114" y="821" width="202" height="66" rx="10" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="1215" y="848" font-size="16" font-weight="600" text-anchor="middle" fill="#172635">expose outputs</text>
+<text x="1215" y="871" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">GetModelOutput</text>
+<rect x="1114" y="1061" width="202" height="66" rx="10" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="1215" y="1088" font-size="16" font-weight="600" text-anchor="middle" fill="#172635">Joint target positions</text>
+<text x="1215" y="1111" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">target_pos, one per joint</text>
+</g>
+<g id="component">
+<rect x="304" y="284" width="752" height="878" rx="16" fill="#e8f3fb" stroke="#4e8fbb" stroke-width="1.8"/>
+<text x="680" y="322" font-size="22" font-weight="700" text-anchor="middle" fill="#172635">Policy inference library librl.so</text>
+<text x="680" y="346" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">Public header include/rl_service.h: LoadPolicyConfigFromYaml and PolicyExecutor</text>
+<rect x="324" y="370" width="712" height="52" rx="12" fill="#fffaf0" stroke="#c9a45a" stroke-width="1.8"/>
+<text x="344" y="403" font-size="20" font-weight="700" text-anchor="start" fill="#172635">Initialization</text>
+<text x="488" y="403" font-size="13" font-weight="500" text-anchor="start" fill="#536779">LoadPolicyConfigFromYaml → Init(exec_cfg)</text>
+<text x="1016" y="403" font-size="13" font-weight="400" text-anchor="end" fill="#536779">Validate config; load model</text>
+<rect x="324" y="440" width="712" height="216" rx="12" fill="#eff8f2" stroke="#4b9270" stroke-width="1.8"/>
+<text x="344" y="473" font-size="20" font-weight="700" text-anchor="start" fill="#172635">① Observation assembly</text>
+<text x="605" y="473" font-size="15" font-weight="500" text-anchor="start" fill="#536779">AssembleObs</text>
+<text x="1016" y="473" font-size="13" font-weight="400" text-anchor="end" fill="#536779">Concatenate segments into the obs vector</text>
+<rect x="340" y="490" width="350" height="150" rx="10" fill="#ffffff" stroke="#8fbfa6" stroke-width="1.5"/>
+<text x="515" y="516" font-size="17" font-weight="600" text-anchor="middle" fill="#172635">Observation terms</text>
+<text x="515" y="536" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">segment_&lt;n&gt;_terms</text>
+<text x="515" y="562" font-size="15" font-weight="400" text-anchor="middle" fill="#172635">ang_vel, gravity, command</text>
+<text x="515" y="584" font-size="15" font-weight="400" text-anchor="middle" fill="#172635">dof_pos, dof_vel, last_action</text>
+<text x="515" y="606" font-size="14" font-weight="400" text-anchor="middle" fill="#172635">phase, gait_phase, ref_motion_phase, etc.</text>
+<text x="515" y="628" font-size="14" font-weight="600" text-anchor="middle" fill="#172635">Custom scalars, custom arrays</text>
+<path d="M690 565 H720" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<rect x="722" y="490" width="298" height="150" rx="10" fill="#ffffff" stroke="#8fbfa6" stroke-width="1.5"/>
+<text x="871" y="516" font-size="17" font-weight="600" text-anchor="middle" fill="#172635">Segment history</text>
+<text x="871" y="536" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">segment_&lt;n&gt;_mode</text>
+<text x="742" y="566" font-size="15" font-weight="600" text-anchor="start" fill="#172635">No history</text>
+<text x="1000" y="566" font-size="14" font-weight="400" text-anchor="end" fill="#536779">current frame only</text>
+<text x="742" y="593" font-size="15" font-weight="600" text-anchor="start" fill="#172635">flat_history</text>
+<text x="1000" y="593" font-size="14" font-weight="400" text-anchor="end" fill="#536779">grouped by variable</text>
+<text x="742" y="620" font-size="15" font-weight="600" text-anchor="start" fill="#172635">frame_history</text>
+<text x="1000" y="620" font-size="14" font-weight="400" text-anchor="end" fill="#536779">frame sliding window</text>
+<path d="M680 656 V692" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<text x="668" y="679" font-size="14" font-weight="500" text-anchor="end" fill="#536779">obs vector</text>
+<text x="694" y="679" font-size="14" font-weight="400" text-anchor="start" fill="#536779">optional clip_observations</text>
+<rect x="324" y="694" width="712" height="280" rx="12" fill="#f5f9ff" stroke="#4688c2" stroke-width="1.8"/>
+<text x="344" y="727" font-size="20" font-weight="700" text-anchor="start" fill="#172635">② Model inference</text>
+<text x="546" y="727" font-size="15" font-weight="500" text-anchor="start" fill="#536779">Infer</text>
+<text x="1016" y="727" font-size="13" font-weight="400" text-anchor="end" fill="#536779">Tensor-name based; MLP, LSTM, history inputs supported</text>
+<rect x="340" y="744" width="262" height="188" rx="10" fill="#ffffff" stroke="#8aa9c2" stroke-width="1.5"/>
+<text x="471" y="770" font-size="17" font-weight="600" text-anchor="middle" fill="#172635">Model input sources</text>
+<text x="471" y="790" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">model_io.inputs</text>
+<text x="358" y="817" font-size="15" font-weight="600" text-anchor="start" fill="#172635">observation</text>
+<text x="584" y="817" font-size="14" font-weight="400" text-anchor="end" fill="#536779">obs vector</text>
+<text x="358" y="842" font-size="15" font-weight="600" text-anchor="start" fill="#172635">observation_history</text>
+<text x="584" y="842" font-size="14" font-weight="400" text-anchor="end" fill="#536779">history</text>
+<text x="358" y="867" font-size="15" font-weight="600" text-anchor="start" fill="#172635">constant</text>
+<text x="584" y="867" font-size="14" font-weight="400" text-anchor="end" fill="#536779">fixed value</text>
+<text x="358" y="892" font-size="15" font-weight="600" text-anchor="start" fill="#172635">external</text>
+<text x="584" y="892" font-size="13" font-weight="400" text-anchor="end" fill="#536779">upper-layer write</text>
+<text x="358" y="917" font-size="15" font-weight="600" text-anchor="start" fill="#172635">feedback</text>
+<text x="584" y="917" font-size="14" font-weight="400" text-anchor="end" fill="#536779">previous output</text>
+<path d="M602 838 H630" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<rect x="632" y="744" width="170" height="188" rx="10" fill="#fff7f6" stroke="#bf716b" stroke-width="1.5"/>
+<text x="717" y="770" font-size="16" font-weight="600" text-anchor="middle" fill="#172635">Inference backend</text>
+<text x="717" y="790" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">backend, runtime</text>
+<text x="717" y="824" font-size="16" font-weight="600" text-anchor="middle" fill="#172635">ONNX Runtime</text>
+<text x="717" y="845" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">CPU or SpaceMIT EP</text>
+<path d="M652 862 H782" stroke="#e3bdb9" stroke-width="1.4"/>
+<text x="717" y="889" font-size="16" font-weight="600" text-anchor="middle" fill="#172635">MNN</text>
+<text x="717" y="910" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">CPU</text>
+<path d="M802 838 H830" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<rect x="832" y="744" width="188" height="188" rx="10" fill="#ffffff" stroke="#8aa9c2" stroke-width="1.5"/>
+<text x="926" y="770" font-size="16" font-weight="600" text-anchor="middle" fill="#172635">Model output targets</text>
+<text x="926" y="790" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">model_io.outputs</text>
+<text x="840" y="825" font-size="14" font-weight="600" text-anchor="start" fill="#172635">action</text>
+<text x="1012" y="825" font-size="12" font-weight="400" text-anchor="end" fill="#536779">policy action</text>
+<text x="840" y="859" font-size="14" font-weight="600" text-anchor="start" fill="#172635">expose</text>
+<text x="1012" y="859" font-size="12" font-weight="400" text-anchor="end" fill="#536779">read by upper layer</text>
+<text x="840" y="893" font-size="14" font-weight="600" text-anchor="start" fill="#172635">ignore</text>
+<text x="1012" y="893" font-size="12" font-weight="400" text-anchor="end" fill="#536779">ignored</text>
+<path d="M926 932 V954 H471 V934" fill="none" stroke="#8155a3" stroke-width="2" marker-end="url(#purple)"/>
+<rect x="503" y="943" width="390" height="22" fill="#f5f9ff"/>
+<text x="698" y="959" font-size="13" font-weight="500" text-anchor="middle" fill="#6b4691">feedback: output fed back to the next frame's input</text>
+<path d="M680 974 V1010" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<text x="668" y="997" font-size="14" font-weight="500" text-anchor="end" fill="#536779">action</text>
+<text x="694" y="997" font-size="12" font-weight="400" text-anchor="start" fill="#536779">optional clip_actions, smoothing action_blend_ratio</text>
+<rect x="324" y="1012" width="712" height="130" rx="12" fill="#faf7fe" stroke="#9a80b6" stroke-width="1.8"/>
+<text x="344" y="1045" font-size="20" font-weight="700" text-anchor="start" fill="#172635">③ Joint mapping</text>
+<text x="532" y="1045" font-size="15" font-weight="500" text-anchor="start" fill="#536779">MapActionToTargetPos</text>
+<text x="1016" y="1045" font-size="14" font-weight="400" text-anchor="end" fill="#536779">Unmapped joints keep rl_default_pos</text>
+<rect x="340" y="1062" width="324" height="64" rx="10" fill="#ffffff" stroke="#b9a6cf" stroke-width="1.5"/>
+<text x="502" y="1088" font-size="17" font-weight="600" text-anchor="middle" fill="#172635">Scale and offset</text>
+<text x="502" y="1108" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">action × action_scale + rl_default_pos</text>
+<path d="M664 1094 H694" fill="none" stroke="#286fbb" stroke-width="2.2" marker-end="url(#blue)"/>
+<rect x="696" y="1062" width="324" height="64" rx="10" fill="#ffffff" stroke="#b9a6cf" stroke-width="1.5"/>
+<text x="858" y="1088" font-size="17" font-weight="600" text-anchor="middle" fill="#172635">Joint index mapping</text>
+<text x="858" y="1108" font-size="14" font-weight="400" text-anchor="middle" fill="#536779">Write to joints by action_joint_index</text>
+</g>
+<g id="flows">
+<path d="M1036 396 H1112" fill="none" stroke="#8a98a7" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#gray)"/>
+<path d="M246 527 H338" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<path d="M246 616 H338" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<path d="M246 887 H338" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<path d="M1020 854 H1112" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<path d="M1020 1094 H1112" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+</g>
+<g id="tools">
+<rect x="30" y="1186" width="1300" height="56" rx="14" fill="#f6f8fa" stroke="#a1adba" stroke-width="1.6"/>
+<text x="54" y="1221" font-size="19" font-weight="700" text-anchor="start" fill="#172635">Tools</text>
+<rect x="132" y="1196" width="299" height="36" rx="9" fill="#ffffff" stroke="#b4bfca" stroke-width="1.3"/>
+<text x="146" y="1220" font-size="15" font-weight="600" text-anchor="start" fill="#172635">Functional tests</text>
+<text x="286" y="1220" font-size="13" font-weight="400" text-anchor="start" fill="#536779">test_policy_executor</text>
+<rect x="445" y="1196" width="357" height="36" rx="9" fill="#ffffff" stroke="#b4bfca" stroke-width="1.3"/>
+<text x="459" y="1220" font-size="15" font-weight="600" text-anchor="start" fill="#172635">Backend tests</text>
+<text x="574" y="1220" font-size="13" font-weight="400" text-anchor="start" fill="#536779">test_onnx_infer, test_mnn_infer</text>
+<rect x="816" y="1196" width="434" height="36" rx="9" fill="#ffffff" stroke="#b4bfca" stroke-width="1.3"/>
+<text x="830" y="1220" font-size="15" font-weight="600" text-anchor="start" fill="#172635">Benchmarks</text>
+<text x="930" y="1220" font-size="13" font-weight="400" text-anchor="start" fill="#536779">run_benchmark_onnx.sh, run_benchmark_policy.sh</text>
+</g>
+<g id="legend">
+<path d="M360 1270 H404" fill="none" stroke="#286fbb" stroke-width="2.2" marker-end="url(#blue)"/>
+<text x="414" y="1275" font-size="13" font-weight="400" text-anchor="start" fill="#172635">Per-cycle data flow</text>
+<path d="M600 1270 H644" fill="none" stroke="#8a98a7" stroke-width="2.2" stroke-dasharray="7 5" marker-end="url(#gray)"/>
+<text x="654" y="1275" font-size="13" font-weight="400" text-anchor="start" fill="#172635">Loaded once at initialization</text>
+<path d="M905 1270 H949" fill="none" stroke="#8155a3" stroke-width="2.2" marker-end="url(#purple)"/>
+<text x="959" y="1275" font-size="13" font-weight="400" text-anchor="start" fill="#172635">Feedback across frames</text>
+</g>
+</svg>
