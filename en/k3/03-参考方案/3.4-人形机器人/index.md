@@ -33,7 +33,7 @@ For layer responsibilities and code entry points, see [Development Fundamentals,
 
 **SDK runtime framework:**
 
-![Humanoid SDK runtime framework](assets/runtime_framework.png)
+![Humanoid SDK runtime framework](assets/runtime_framework.svg)
 
 Simulation and real hardware use the same runtime framework:
 

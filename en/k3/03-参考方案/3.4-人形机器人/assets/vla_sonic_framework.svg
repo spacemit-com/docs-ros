@@ -1,0 +1,57 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="en" width="1080" height="440" viewBox="0 0 1080 440" role="img" aria-labelledby="title desc">
+<title id="title">GR00T and SONIC Embodied Manipulation Solution</title>
+<desc id="desc">On the PC, driver_runtime runs MuJoCo simulation with the scene, head camera, 29 joints of the G1 body, and 14 finger joints of the Dex3-1 dexterous hands. On the K3, three processes run: vla_runtime runs GR00T N1.7, taking images, body state, and task instruction as input and outputting a 64-step action chunk; the planner in control_runtime receives action chunks and aligns them by observation time, and the SONIC v1.1 decoder outputs whole-body joint targets every 20 ms; hmi_runtime is the operator entry point that starts and stops vision tasks. driver_runtime sends the camera stream to vla_runtime over ZMQ and exchanges body and finger states and targets with control_runtime over the SDK UDP transport. control_runtime sends robot state and task instruction to vla_runtime and receives action chunks made of latents and finger targets.</desc>
+<defs><style>
+text { font-family: "Noto Sans", "Segoe UI", Helvetica, Arial, sans-serif; }
+</style>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#286fbb"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#c65656"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#368361"/></marker>
+<marker id="dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#486375"/></marker>
+<marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#8a98a7"/></marker>
+</defs>
+<rect width="1080" height="440" fill="#ffffff"/>
+<rect x="20" y="20" width="300" height="400" rx="16" fill="#f4f6f8" stroke="#8393a3" stroke-width="1.8"/>
+<text x="40" y="50" font-size="17" font-weight="700" text-anchor="start" fill="#172635">PC</text>
+<text x="76" y="50" font-size="13" font-weight="400" text-anchor="start" fill="#536779">MuJoCo simulation</text>
+<rect x="36" y="66" width="268" height="338" rx="12" fill="#f1ebfa" stroke="#9a80b6" stroke-width="1.8"/>
+<text x="54" y="94" font-size="17" font-weight="700" text-anchor="start" fill="#172635">driver_runtime</text>
+<rect x="52" y="110" width="236" height="54" rx="10" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="170" y="132" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">Head camera</text>
+<text x="170" y="151" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">RGB 320×240, 20 fps</text>
+<rect x="52" y="190" width="236" height="54" rx="10" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="170" y="212" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">Scene</text>
+<text x="170" y="231" font-size="11.5" font-weight="400" text-anchor="middle" fill="#536779">Kitchen / flat ground; checks success</text>
+<rect x="52" y="290" width="236" height="54" rx="10" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="170" y="312" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">G1 with Dex3-1 hands</text>
+<text x="170" y="331" font-size="12" font-weight="400" text-anchor="middle" fill="#536779">29 body joints, 14 finger joints</text>
+<text x="170" y="382" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">Physics stepping and rendering</text>
+<rect x="520" y="20" width="540" height="400" rx="16" fill="#e8f3fb" stroke="#4e8fbb" stroke-width="1.8"/>
+<text x="540" y="50" font-size="17" font-weight="700" text-anchor="start" fill="#172635">K3</text>
+<text x="572" y="50" font-size="13" font-weight="400" text-anchor="start" fill="#536779">Two models on one board</text>
+<rect x="540" y="66" width="500" height="104" rx="12" fill="#fff5dc" stroke="#c28d2b" stroke-width="1.8"/>
+<text x="560" y="94" font-size="17" font-weight="700" text-anchor="start" fill="#172635">vla_runtime</text>
+<text x="560" y="120" font-size="12.5" font-weight="400" text-anchor="start" fill="#172635">GR00T N1.7: images, body state, task instruction → 64-step chunk</text>
+<text x="560" y="143" font-size="12.5" font-weight="400" text-anchor="start" fill="#536779">Each inference ~380 ms, then runs again after a 200 ms gap</text>
+<path d="M770 173 V247" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<path d="M810 247 V173" fill="none" stroke="#c65656" stroke-width="2.4" marker-end="url(#red)"/>
+<text x="760" y="205" font-size="13" font-weight="500" text-anchor="end" fill="#172635">Action chunk</text>
+<text x="760" y="225" font-size="12.5" font-weight="400" text-anchor="end" fill="#536779">Latents and finger targets</text>
+<text x="820" y="205" font-size="13" font-weight="500" text-anchor="start" fill="#172635">Robot state</text>
+<text x="820" y="225" font-size="12.5" font-weight="400" text-anchor="start" fill="#536779">Task instruction</text>
+<rect x="540" y="250" width="500" height="104" rx="12" fill="#f5f9ff" stroke="#4688c2" stroke-width="1.8"/>
+<text x="560" y="278" font-size="17" font-weight="700" text-anchor="start" fill="#172635">control_runtime</text>
+<text x="560" y="304" font-size="12.5" font-weight="400" text-anchor="start" fill="#172635">gr00t planner: receives action chunks, aligns by observation time</text>
+<text x="560" y="327" font-size="12.5" font-weight="400" text-anchor="start" fill="#172635">SONIC v1.1 decoder: outputs whole-body joint targets every 20 ms</text>
+<rect x="540" y="368" width="500" height="38" rx="10" fill="#eff8f2" stroke="#4b9270" stroke-width="1.8"/>
+<text x="560" y="392" font-size="15" font-weight="700" text-anchor="start" fill="#172635">hmi_runtime</text>
+<text x="668" y="392" font-size="12" font-weight="400" text-anchor="start" fill="#536779">Operator entry point; starts and stops vision tasks</text>
+<path d="M308 137 H536" fill="none" stroke="#368361" stroke-width="2.4" marker-end="url(#green)"/>
+<text x="420" y="127" font-size="13" font-weight="500" text-anchor="middle" fill="#172635">Camera stream (ZMQ)</text>
+<path d="M308 292 H536" fill="none" stroke="#c65656" stroke-width="2.4" marker-end="url(#red)"/>
+<text x="420" y="282" font-size="13" font-weight="500" text-anchor="middle" fill="#172635">Body and finger state</text>
+<path d="M536 334 H308" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<text x="420" y="324" font-size="13" font-weight="500" text-anchor="middle" fill="#172635">Body and finger targets</text>
+<text x="420" y="354" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">SDK transport (UDP)</text>
+</svg>
