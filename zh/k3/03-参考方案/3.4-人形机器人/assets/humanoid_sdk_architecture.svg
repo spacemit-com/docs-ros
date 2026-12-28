@@ -22,7 +22,7 @@ text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "WenQuanYi Micro Hei
 <rect x="395" y="130" width="1655" height="100" rx="15" fill="#fff5dc" stroke="#c28d2b" stroke-width="1.8"/>
 <text x="420" y="164" font-size="24" font-weight="700" text-anchor="start">应用与机型配置</text>
 <text x="680" y="163" font-size="18" font-weight="400" text-anchor="start" class="path">application/native/humanoid_&lt;robot&gt;</text>
-<text x="2020" y="163" font-size="17" font-weight="500" text-anchor="end">LingLong · G1 · H1_2 · R1 · Qinglong · Tiangong …</text>
+<text x="2020" y="163" font-size="17" font-weight="500" text-anchor="end">LingLong · Unitree G1 · Tiangong 2</text>
 <text x="420" y="202" font-size="19" font-weight="400" text-anchor="start">YAML · ONNX / MNN · 动作目录 · URDF / MJCF · 硬件标定 · 启动与服务配置</text>
 <text x="2020" y="202" font-size="17" font-weight="500" text-anchor="end">机型参数留在应用层</text>
 </g>
@@ -38,19 +38,19 @@ text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "WenQuanYi Micro Hei
 <text x="200" y="467" font-size="18" font-weight="500" text-anchor="middle">本机手柄</text>
 <rect x="70" y="545" width="260" height="200" rx="12" fill="#ffffff" stroke="#8d9cab" stroke-width="1.8"/>
 <text x="200" y="580" font-size="20" font-weight="600" text-anchor="middle">语音 / 外部 Agent</text>
-<text x="200" y="616" font-size="15" font-weight="400" text-anchor="middle" class="path">omni_agent · model_zoo/llm</text>
+<text x="200" y="616" font-size="15" font-weight="400" text-anchor="middle" class="path">voice_kit · omni_agent · intent</text>
 <text x="200" y="652" font-size="16" font-weight="400" text-anchor="middle">语音识别 · 对话 · 语音合成</text>
 <text x="200" y="686" font-size="16" font-weight="400" text-anchor="middle">机型提供人设与动作白名单</text>
 <text x="200" y="720" font-size="16" font-weight="500" text-anchor="middle">不进入实时控制循环</text>
 <rect x="70" y="790" width="260" height="80" rx="12" fill="#eaf5ee" stroke="#4d9774" stroke-width="1.8"/>
 <text x="200" y="823" font-size="19" font-weight="600" text-anchor="middle">common MCP 客户端</text>
-<text x="200" y="852" font-size="15" font-weight="400" text-anchor="middle" class="path">perform_action / stop_action</text>
+<text x="200" y="852" font-size="15" font-weight="400" text-anchor="middle" class="path">动作点播 / 停止</text>
 <path d="M200 745 V790" fill="none" stroke="#368361" stroke-width="2.6" marker-end="url(#green)"/>
 <rect x="70" y="950" width="260" height="150" rx="12" fill="#ffffff" stroke="#8d9cab" stroke-width="1.8"/>
 <text x="200" y="987" font-size="20" font-weight="600" text-anchor="middle">ROS 2 导航</text>
 <text x="200" y="1022" font-size="17" font-weight="400" text-anchor="middle">速度桥接 · 机体 TF</text>
 <text x="200" y="1053" font-size="16" font-weight="400" text-anchor="middle">operator_client 接入</text>
-<text x="200" y="1081" font-size="14" font-weight="400" text-anchor="middle" class="small">middleware/ros2/control/humanoid</text>
+<text x="200" y="1081" font-size="14" font-weight="400" text-anchor="middle" class="small">application/ros2/humanoid</text>
 <path d="M330 1025 H372 V830" fill="none" stroke="#368361" stroke-width="2.6"/>
 <text x="200" y="1161" font-size="16" font-weight="500" text-anchor="middle">客户端不直接写电机或 SHM</text>
 </g>
@@ -68,11 +68,11 @@ text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "WenQuanYi Micro Hei
 <text x="450" y="623" font-size="18" font-weight="400" text-anchor="start">behavior_manager：FSM · 策略准备 · 独立推理线程 · 动作缓存 · 同组交接</text>
 <rect x="445" y="649" width="635" height="149" rx="10" fill="#ffffff" stroke="#8aa9c2" stroke-width="1.8"/>
 <text x="463" y="679" font-size="19" font-weight="600" text-anchor="start">policy_adapter：参考输入、模型选择与局部关节接管</text>
-<text x="463" y="713" font-size="18" font-weight="400" text-anchor="start">MJLab · ProtoMotions · SONIC · SuperMimic</text>
+<text x="463" y="713" font-size="18" font-weight="400" text-anchor="start">MJLab · SONIC · SuperMimic · BFM-Zero</text>
 <text x="463" y="748" font-size="17" font-weight="400" text-anchor="start">joint_trajectory · stance_motion · history_actor</text>
 <text x="463" y="780" font-size="15" font-weight="400" text-anchor="start" class="note">策略协议由适配器处理；switch_group 与 policy_actions 由行为管理器调度</text>
 <rect x="425" y="865" width="675" height="65" rx="10" fill="#e2f3eb" stroke="#4f9475" stroke-width="1.8"/>
-<text x="762" y="893" font-size="21" font-weight="600" text-anchor="middle">transport：SHM / UDP</text>
+<text x="762" y="893" font-size="21" font-weight="600" text-anchor="middle">transport：SHM / UDP / DDS</text>
 <text x="762" y="918" font-size="16" font-weight="400" text-anchor="middle" class="path">RobotData · ControlCmd · ControlStatus · FaultStatus</text>
 <rect x="425" y="985" width="675" height="115" rx="12" fill="#ffffff" stroke="#668093" stroke-width="1.8"/>
 <text x="450" y="1024" font-size="23" font-weight="700" text-anchor="start">driver_runtime</text>
@@ -166,13 +166,13 @@ text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "WenQuanYi Micro Hei
 <rect x="50" y="1280" width="580" height="105" rx="12" fill="#f6f8fa" stroke="#a1adba" stroke-width="1.8"/>
 <text x="75" y="1316" font-size="21" font-weight="600" text-anchor="start">Sim2Sim：替代控制路径</text>
 <text x="75" y="1346" font-size="17" font-weight="400" text-anchor="start">driver + control_sim2sim_runtime → PolicyExecutor</text>
-<text x="75" y="1372" font-size="16" font-weight="400" text-anchor="start" class="note">不包含 HMI / FSM / policy_adapter，不替代实机验收</text>
+<text x="75" y="1372" font-size="16" font-weight="400" text-anchor="start" class="note">不包含 HMI / FSM / policy_adapter，用于验证策略推理</text>
 <rect x="660" y="1280" width="650" height="105" rx="12" fill="#f6f8fa" stroke="#a1adba" stroke-width="1.8"/>
 <text x="685" y="1316" font-size="21" font-weight="600" text-anchor="start">跨层保护与状态回传</text>
 <text x="685" y="1346" font-size="17" font-weight="400" text-anchor="start">控制权与命令超时 → 状态 / 动作时效 → 硬件执行保护</text>
 <text x="685" y="1372" font-size="16" font-weight="400" text-anchor="start" class="note">whole_body 负责整机硬件抽象与安全执行</text>
 <rect x="1340" y="1280" width="710" height="105" rx="12" fill="#f6f8fa" stroke="#a1adba" stroke-width="1.8"/>
-<text x="1365" y="1316" font-size="21" font-weight="600" text-anchor="start">规划行走：SONIC kinematic planner</text>
+<text x="1365" y="1316" font-size="21" font-weight="600" text-anchor="start">动作规划器：SONIC 规划行走 / 通用步态摇杆</text>
 <text x="1365" y="1346" font-size="17" font-weight="400" text-anchor="start">后台线程按速度指令生成参考 · tracker 读取最新发布的快照</text>
 <text x="1365" y="1372" font-size="16" font-weight="400" text-anchor="start" class="note">迟到结果混合衔接、过期结果丢弃；线程调度与落核由机型 YAML 配置</text>
 </g>
