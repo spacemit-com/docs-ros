@@ -85,13 +85,25 @@ cmake -S . -B build-python -DCMAKE_BUILD_TYPE=Release \
 cmake --build build-python --target python_wheel -j4
 ```
 
-创建虚拟环境并安装 wheel：
+创建虚拟环境：
 
 ```bash
-sudo apt install python3-numpy python3-yaml
-sudo apt install python3-venv
-/usr/bin/python3 -m venv --system-site-packages .venv
+sudo apt install python3-numpy python3-yaml &&
+    sudo apt install python3-venv &&
+    /usr/bin/python3 -m venv --system-site-packages .venv
+```
+
+**仅 K1：** 若安装 `python3-venv` 时提示 `python3` 版本依赖冲突，上面的创建命令不会执行，请改用下面的命令。此方法要求系统 Python 已有 `venv` 模块；若系统没有 pip，先执行 `sudo apt install python3-pip`。
+
+```bash
+/usr/bin/python3 -m venv --system-site-packages --without-pip .venv
+```
+
+创建完成后，激活环境、确认 pip 可用，再配置板载 OpenCV 并安装 wheel：
+
+```bash
 source .venv/bin/activate
+python3 -m pip --version
 pyver=$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')
 echo "import sys; sys.path.insert(0, '/opt/opencv-spacemit/lib/python${pyver}/dist-packages')" > ".venv/lib/python${pyver}/site-packages/vision_opencv.pth"
 
@@ -104,7 +116,6 @@ python3 -c 'import cv2, numpy; from spacemit_vision import extension_available; 
 注意：
 
 - K1 使用 NumPy `>=1.26,<2` 和 `+k1` wheel。
-- K1 旧镜像若无法安装 `python3-venv`，且系统已有 pip，可跳过该软件包的安装，用 `/usr/bin/python3 -m venv --system-site-packages --without-pip .venv` 创建虚拟环境。激活后继承系统 pip，仍使用 `python3 -m pip` 安装 wheel。
 - 运行 Python 示例前激活虚拟环境。若 `PYTHONPATH` 存在其他版本的 NumPy，建议使用 `python3 -E`；用户目录中的包导致冲突时可使用 `python3 -s`。
 - 若旧构建缓存启用了 Python，可执行 `mm -DBUILD_PYTHON_BINDINGS=OFF -DBUILD_PYTHON_WHEEL=OFF` 恢复纯 C++ 构建。
 
