@@ -33,7 +33,7 @@ SDK 按三层组织：
 
 仿真和实机使用同一套运行框架：
 
-- **核心进程**：`driver_runtime`、`control_runtime`（含 behavior_manager）和 `hmi_runtime` 三个进程常驻运行，启动后保持 POWER_OFF；灵龙和 G1 由 `run_linglong.sh`、`run_g1.sh` 整组启动，实机安装为 systemd 服务后随系统启动并在后台运行；天工 2 分别运行三个进程的启动脚本
+- **核心进程**：`driver_runtime`、`control_runtime`（含 behavior_manager）和 `hmi_runtime` 三个进程常驻运行，启动后保持 POWER_OFF；由各机型的一键脚本 `run_g1.sh`、`run_linglong.sh`、`run_tiangong.sh` 整组启动；灵龙和 G1 实机安装为 systemd 服务后随系统启动并在后台运行
 - **操作服务**：`hmi_runtime` 内的 `operator_service` 是唯一接受操作请求的入口，负责身份验证、控制权、请求确认和速度限幅
 - **操作客户端**：终端、网页、App、手柄、语音和 ROS 2 导航各自作为客户端连接操作服务，可独立启动、退出和重连；同一时间只有一个客户端持有控制权
 
