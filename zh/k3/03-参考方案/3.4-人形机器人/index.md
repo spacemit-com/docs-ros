@@ -119,7 +119,7 @@ G1 的 SONIC 规划行走需要 SpaceMIT EP 2.0.7 及以上，SONIC 和 BFM-Zero
 | 具身操作 | GR00T N1.7 与 SONIC v1.1 协同的移动操作，支持网页和语音下达任务 |
 | 自主导航 | 激光里程计、RTAB-Map 建图与定位、Nav2 导航，与人工和语音操作协调控制权 |
 | 人机交互 | 终端、网页、Android App、手柄，Robot Agent 语音，MCP 动作工具 |
-| 仿真 | PC 和 K3 运行 MuJoCo，运行中切换场景，LIBERO 与 LocoManiLab 策略评测 |
+| 仿真 | PC 和 K3 运行 MuJoCo，运行中切换场景，LIBERO、LocoManiLab 和 RoboCasa 策略评测 |
 | 推理 | ONNX Runtime 与 MNN，SpaceMIT EP 和 CPU 算子加速，YAML 配置线程和 CPU |
 | 整机硬件 | 电机与 IMU 聚合、关节耦合映射、反馈检查与故障保护 |
 | 进程通信 | 共享内存、UDP、DDS |
