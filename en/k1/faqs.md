@@ -76,13 +76,25 @@ cmake -S . -B build-python -DCMAKE_BUILD_TYPE=Release \
 cmake --build build-python --target python_wheel -j4
 ```
 
-Create a virtual environment and install the wheel:
+Create a virtual environment:
 
 ```bash
-sudo apt install python3-numpy python3-yaml
-sudo apt install python3-venv
-/usr/bin/python3 -m venv --system-site-packages .venv
+sudo apt install python3-numpy python3-yaml &&
+    sudo apt install python3-venv &&
+    /usr/bin/python3 -m venv --system-site-packages .venv
+```
+
+**K1 only:** If installing `python3-venv` fails because of a `python3` version dependency conflict, the command above will not create the virtual environment. Use the fallback below instead. It requires the `venv` module to already be available in the system Python. If system pip is missing, first run `sudo apt install python3-pip`.
+
+```bash
+/usr/bin/python3 -m venv --system-site-packages --without-pip .venv
+```
+
+Activate the virtual environment, verify that pip is available, then configure the onboard OpenCV and install the wheel:
+
+```bash
 source .venv/bin/activate
+python3 -m pip --version
 pyver=$(python3 -c 'import sys; print("%d.%d" % sys.version_info[:2])')
 echo "import sys; sys.path.insert(0, '/opt/opencv-spacemit/lib/python${pyver}/dist-packages')" > ".venv/lib/python${pyver}/site-packages/vision_opencv.pth"
 
@@ -95,7 +107,6 @@ python3 -c 'import cv2, numpy; from spacemit_vision import extension_available; 
 Notes:
 
 - K1 uses NumPy `>=1.26,<2` and the `+k1` wheel.
-- On older K1 images where `python3-venv` cannot be installed and the system already has pip, you can skip installing that package and create the virtual environment with `/usr/bin/python3 -m venv --system-site-packages --without-pip .venv`. After activation it inherits the system pip, and you still install the wheel with `python3 -m pip`.
 - Activate the virtual environment before running Python examples. If `PYTHONPATH` contains another NumPy version, using `python3 -E` is recommended; if packages in the user directory cause conflicts, you can use `python3 -s`.
 - If an old build cache has Python enabled, run `mm -DBUILD_PYTHON_BINDINGS=OFF -DBUILD_PYTHON_WHEEL=OFF` to restore a C++-only build.
 
