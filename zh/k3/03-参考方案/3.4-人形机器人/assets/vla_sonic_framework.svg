@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="1080" height="440" viewBox="0 0 1080 440" role="img" aria-labelledby="title desc">
 <title id="title">GR00T 与 SONIC 具身操作方案</title>
-<desc id="desc">PC 上的 driver_runtime 运行 MuJoCo 仿真，包含场景、头部相机、G1 身体 29 个关节和 Dex3-1 灵巧手 14 个手指关节；hmi_runtime 提供网页操作和预设指令。K3 上运行两个进程：vla_runtime 运行 GR00T N1.7，输入图像、本体状态和任务指令，输出 64 步动作段；control_runtime 的移动操作规划器接收动作段并按观测时刻对齐，SONIC v1.1 每 20 ms 输出一次全身关节目标，手指目标交给 Dex3-1。driver_runtime 经 TCP 5580 向 vla_runtime 发送相机流，经 SDK 的 UDP 传输与 control_runtime 交换身体和手指的状态与目标。control_runtime 经 TCP 5581 把机器人状态和任务指令发给 vla_runtime，经 TCP 5582 收回由隐变量和手指目标组成的动作段。</desc>
+<desc id="desc">PC 上的 driver_runtime 运行 MuJoCo 仿真，包含场景、头部相机、G1 身体 29 个关节和 Dex3-1 灵巧手 14 个手指关节；hmi_runtime 提供网页操作和预设指令。K3 上运行两个进程：vla_runtime 运行 GR00T N1.7，输入图像、本体状态和任务指令，输出 64 步动作段；control_runtime 的移动操作规划器接收动作段并按观测时刻对齐，SONIC v1.1 每 20 ms 输出一次全身关节目标，手指目标交给 Dex3-1。driver_runtime 通过 ZeroMQ 向 vla_runtime 发送相机流，经 SDK 的 UDP 传输与 control_runtime 交换身体和手指的状态与目标。control_runtime 通过 ZeroMQ 把机器人状态和任务指令发给 vla_runtime，并收回由隐变量和手指目标组成的动作段。</desc>
 <defs><style>
 text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "PingFang SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif; }
 </style>
@@ -39,9 +39,9 @@ text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "PingFang SC", "Micr
 <text x="560" y="143" font-size="13" font-weight="400" text-anchor="start" fill="#536779">单次推理约 0.4 s，完成后间隔 0.2 s 再次推理</text>
 <path d="M770 173 V247" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
 <path d="M810 247 V173" fill="none" stroke="#c65656" stroke-width="2.4" marker-end="url(#red)"/>
-<text x="760" y="205" font-size="13" font-weight="500" text-anchor="end" fill="#172635">动作段（TCP 5582）</text>
+<text x="760" y="205" font-size="13" font-weight="500" text-anchor="end" fill="#172635">动作段（ZMQ）</text>
 <text x="760" y="225" font-size="12.5" font-weight="400" text-anchor="end" fill="#536779">隐变量与手指目标</text>
-<text x="820" y="205" font-size="13" font-weight="500" text-anchor="start" fill="#172635">机器人状态（TCP 5581）</text>
+<text x="820" y="205" font-size="13" font-weight="500" text-anchor="start" fill="#172635">机器人状态（ZMQ）</text>
 <text x="820" y="225" font-size="12.5" font-weight="400" text-anchor="start" fill="#536779">任务指令</text>
 <rect x="540" y="250" width="500" height="154" rx="12" fill="#f5f9ff" stroke="#4688c2" stroke-width="1.8"/>
 <text x="560" y="278" font-size="17" font-weight="700" text-anchor="start" fill="#172635">control_runtime</text>
@@ -50,7 +50,7 @@ text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "PingFang SC", "Micr
 <text x="560" y="356" font-size="13" font-weight="400" text-anchor="start" fill="#172635">Dex3-1：执行动作段中的手指目标</text>
 <text x="560" y="384" font-size="13" font-weight="400" text-anchor="start" fill="#536779">停止、超时或退出后回到站立待命</text>
 <path d="M308 137 H536" fill="none" stroke="#368361" stroke-width="2.4" marker-end="url(#green)"/>
-<text x="420" y="127" font-size="13" font-weight="500" text-anchor="middle" fill="#172635">相机流（TCP 5580）</text>
+<text x="420" y="127" font-size="13" font-weight="500" text-anchor="middle" fill="#172635">相机流（ZMQ）</text>
 <path d="M308 282 H536" fill="none" stroke="#c65656" stroke-width="2.4" marker-end="url(#red)"/>
 <text x="420" y="272" font-size="13" font-weight="500" text-anchor="middle" fill="#172635">身体与手指状态</text>
 <path d="M536 320 H308" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>

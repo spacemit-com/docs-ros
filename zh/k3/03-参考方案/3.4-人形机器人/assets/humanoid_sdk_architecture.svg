@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1450" viewBox="0 0 2100 1450" role="img" aria-labelledby="title desc">
 <title id="title">SpaceMIT 人形 SDK 架构：统一操作入口、异步策略控制、多推理后端与仿真实机链路</title>
-<desc id="desc">人形SDK由机型应用、共享运行与控制层、通用推理及硬件组件组成。Web、Android、终端、手柄、MCP和ROS 2导航节点通过统一操作服务接入。HMI、control和driver构成三个核心进程；control调用RL组件，通过ONNX Runtime或MNN执行策略。driver通过MuJoCo或whole_body连接仿真和真实硬件。策略适配与后台规划、运行诊断和跨层安全机制共同支持多机型运行。</desc>
+<desc id="desc">人形SDK由机型应用、共享运行与控制层、通用推理及硬件组件组成。Web、Android、终端、手柄、Robot Agent和ROS 2导航节点直接连接统一操作服务。HMI、control和driver构成三个核心进程；control调用RL组件，通过ONNX Runtime或MNN执行策略。driver通过MuJoCo或whole_body连接仿真和真实硬件。动作规划器包括SONIC规划行走、通用步态摇杆、全身遥操和VLA移动操作，后两种分别接收pico_runtime和vla_runtime的输出。策略适配与后台规划、运行诊断和跨层安全机制共同支持多机型运行。</desc>
 <defs><style>
 text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "WenQuanYi Micro Hei", sans-serif; fill:#172635; }
 .path { fill:#536779; font-size:15px; }
@@ -36,22 +36,18 @@ text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "WenQuanYi Micro Hei
 <text x="200" y="399" font-size="20" font-weight="600" text-anchor="middle">终端 / Web / Android</text>
 <text x="200" y="431" font-size="17" font-weight="400" text-anchor="middle">独立客户端 · 状态监测</text>
 <text x="200" y="467" font-size="18" font-weight="500" text-anchor="middle">本机手柄</text>
-<rect x="70" y="545" width="260" height="200" rx="12" fill="#ffffff" stroke="#8d9cab" stroke-width="1.8"/>
-<text x="200" y="580" font-size="20" font-weight="600" text-anchor="middle">语音 / 外部 Agent</text>
-<text x="200" y="616" font-size="15" font-weight="400" text-anchor="middle" class="path">voice_kit · omni_agent · intent</text>
-<text x="200" y="652" font-size="16" font-weight="400" text-anchor="middle">语音识别 · 对话 · 语音合成</text>
-<text x="200" y="686" font-size="16" font-weight="400" text-anchor="middle">机型提供人设与动作白名单</text>
-<text x="200" y="720" font-size="16" font-weight="500" text-anchor="middle">不进入实时控制循环</text>
-<rect x="70" y="790" width="260" height="80" rx="12" fill="#eaf5ee" stroke="#4d9774" stroke-width="1.8"/>
-<text x="200" y="823" font-size="19" font-weight="600" text-anchor="middle">common MCP 客户端</text>
-<text x="200" y="852" font-size="15" font-weight="400" text-anchor="middle" class="path">动作点播 / 停止</text>
-<path d="M200 745 V790" fill="none" stroke="#368361" stroke-width="2.6" marker-end="url(#green)"/>
-<rect x="70" y="950" width="260" height="150" rx="12" fill="#ffffff" stroke="#8d9cab" stroke-width="1.8"/>
-<text x="200" y="987" font-size="20" font-weight="600" text-anchor="middle">ROS 2 导航</text>
-<text x="200" y="1022" font-size="17" font-weight="400" text-anchor="middle">速度桥接 · 机体 TF</text>
-<text x="200" y="1053" font-size="16" font-weight="400" text-anchor="middle">operator_client 接入</text>
-<text x="200" y="1081" font-size="14" font-weight="400" text-anchor="middle" class="small">application/ros2/humanoid</text>
-<path d="M330 1025 H372 V830" fill="none" stroke="#368361" stroke-width="2.6"/>
+<rect x="70" y="610" width="260" height="200" rx="12" fill="#ffffff" stroke="#8d9cab" stroke-width="1.8"/>
+<text x="200" y="645" font-size="20" font-weight="600" text-anchor="middle">语音 / Robot Agent</text>
+<text x="200" y="681" font-size="15" font-weight="400" text-anchor="middle" class="path">voice_kit · omni_agent · intent</text>
+<text x="200" y="717" font-size="16" font-weight="400" text-anchor="middle">语音识别 · 对话 · 语音合成</text>
+<text x="200" y="751" font-size="16" font-weight="400" text-anchor="middle">机型提供人设与动作白名单</text>
+<text x="200" y="785" font-size="16" font-weight="500" text-anchor="middle">不进入实时控制循环</text>
+<rect x="70" y="930" width="260" height="150" rx="12" fill="#ffffff" stroke="#8d9cab" stroke-width="1.8"/>
+<text x="200" y="967" font-size="20" font-weight="600" text-anchor="middle">ROS 2 导航</text>
+<text x="200" y="1002" font-size="17" font-weight="400" text-anchor="middle">速度桥接 · 机体 TF</text>
+<text x="200" y="1033" font-size="16" font-weight="400" text-anchor="middle">operator_client 接入</text>
+<text x="200" y="1061" font-size="14" font-weight="400" text-anchor="middle" class="small">application/ros2/humanoid</text>
+<path d="M330 1005 H372 V710" fill="none" stroke="#368361" stroke-width="2.6"/>
 <text x="200" y="1161" font-size="16" font-weight="500" text-anchor="middle">客户端不直接写电机或 SHM</text>
 </g>
 <g id="common">
@@ -62,7 +58,7 @@ text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "WenQuanYi Micro Hei
 <text x="450" y="391" font-size="23" font-weight="700" text-anchor="start">hmi_runtime</text>
 <text x="660" y="391" font-size="21" font-weight="600" text-anchor="start">operator_service 统一操作服务</text>
 <text x="450" y="429" font-size="18" font-weight="400" text-anchor="start">身份与控制权 · 请求生命周期 · 速度超时 · 动作状态与故障反馈</text>
-<text x="450" y="461" font-size="16" font-weight="400" text-anchor="start" class="note">Web / App / TUI / 手柄 / MCP / ROS 2 共用操作接口；HMI 是服务，不是界面</text>
+<text x="450" y="461" font-size="16" font-weight="400" text-anchor="start" class="note">Web / App / TUI / 手柄 / Agent / ROS 2 共用操作接口；HMI 是服务，不是界面</text>
 <rect x="425" y="550" width="675" height="270" rx="12" fill="#f5f9ff" stroke="#4688c2" stroke-width="1.8"/>
 <text x="450" y="586" font-size="23" font-weight="700" text-anchor="start">control_runtime</text>
 <text x="450" y="623" font-size="18" font-weight="400" text-anchor="start">behavior_manager：FSM · 策略准备 · 独立推理线程 · 动作缓存 · 同组交接</text>
@@ -83,8 +79,8 @@ text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "WenQuanYi Micro Hei
 <text x="762" y="1178" font-size="16" font-weight="400" text-anchor="middle" class="note">非阻塞快照 · 故障黑匣子 · 推理阶段与总线诊断</text>
 </g>
 <path d="M330 420 H425" fill="none" stroke="#368361" stroke-width="2.6" marker-end="url(#green)"/>
-<path d="M330 830 H372 V451 H425" fill="none" stroke="#368361" stroke-width="2.6" marker-end="url(#green)"/>
-<text x="367" y="704" font-size="14" font-weight="400" text-anchor="middle" class="small" transform="rotate(-90 367 704)">操作接口</text>
+<path d="M330 710 H372 V451 H425" fill="none" stroke="#368361" stroke-width="2.6" marker-end="url(#green)"/>
+<text x="367" y="580" font-size="14" font-weight="400" text-anchor="middle" class="small" transform="rotate(-90 367 580)">操作接口</text>
 <path d="M620 485 V550" fill="none" stroke="#286fbb" stroke-width="2.6" marker-end="url(#blue)"/>
 <text x="633" y="524" font-size="15" font-weight="400" text-anchor="start">HMI 命令</text>
 <path d="M955 550 V485" fill="none" stroke="#c65656" stroke-width="2.6" marker-end="url(#red)"/>
@@ -172,9 +168,9 @@ text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "WenQuanYi Micro Hei
 <text x="685" y="1346" font-size="17" font-weight="400" text-anchor="start">控制权与命令超时 → 状态 / 动作时效 → 硬件执行保护</text>
 <text x="685" y="1372" font-size="16" font-weight="400" text-anchor="start" class="note">whole_body 负责整机硬件抽象与安全执行</text>
 <rect x="1340" y="1280" width="710" height="105" rx="12" fill="#f6f8fa" stroke="#a1adba" stroke-width="1.8"/>
-<text x="1365" y="1316" font-size="21" font-weight="600" text-anchor="start">动作规划器：SONIC 规划行走 / 通用步态摇杆</text>
-<text x="1365" y="1346" font-size="17" font-weight="400" text-anchor="start">后台线程按速度指令生成参考 · tracker 读取最新发布的快照</text>
-<text x="1365" y="1372" font-size="16" font-weight="400" text-anchor="start" class="note">迟到结果混合衔接、过期结果丢弃；线程调度与落核由机型 YAML 配置</text>
+<text x="1365" y="1316" font-size="19" font-weight="600" text-anchor="start">动作规划器：SONIC 规划行走 / 通用步态摇杆 / 全身遥操 / VLA 移动操作</text>
+<text x="1365" y="1346" font-size="17" font-weight="400" text-anchor="start">前两种按速度指令生成参考；后两种接收 pico_runtime、vla_runtime 的输出</text>
+<text x="1365" y="1372" font-size="16" font-weight="400" text-anchor="start" class="note">参考由 SONIC 等跟踪策略执行；过期结果丢弃；线程调度与落核由机型 YAML 配置</text>
 </g>
 <path d="M60 1412 H90" fill="none" stroke="#286fbb" stroke-width="2.6" marker-end="url(#blue)"/>
 <text x="100" y="1418" font-size="14" font-weight="400" text-anchor="start">控制命令</text>
