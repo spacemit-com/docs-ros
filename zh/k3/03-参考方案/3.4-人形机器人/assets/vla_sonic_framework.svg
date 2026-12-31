@@ -34,7 +34,8 @@ text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "PingFang SC", "Micr
 <text x="540" y="50" font-size="17" font-weight="700" text-anchor="start" fill="#172635">K3</text>
 <text x="570" y="50" font-size="13" font-weight="400" text-anchor="start" fill="#536779">同一块板上运行两个模型</text>
 <rect x="540" y="66" width="500" height="104" rx="12" fill="#fff5dc" stroke="#c28d2b" stroke-width="1.8"/>
-<text x="560" y="94" font-size="17" font-weight="700" text-anchor="start" fill="#172635">vla_runtime</text>
+<text x="560" y="94" font-size="17" font-weight="700" text-anchor="start" fill="#172635">大脑</text>
+<text x="604" y="94" font-size="14" font-weight="500" text-anchor="start" fill="#536779">vla_runtime</text>
 <text x="560" y="120" font-size="13" font-weight="400" text-anchor="start" fill="#172635">GR00T N1.7：图像、本体状态、任务指令 → 64 步动作段</text>
 <text x="560" y="143" font-size="13" font-weight="400" text-anchor="start" fill="#536779">单次推理约 0.4 s，完成后间隔 0.2 s 再次推理</text>
 <path d="M770 173 V247" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
@@ -44,7 +45,8 @@ text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "PingFang SC", "Micr
 <text x="820" y="205" font-size="13" font-weight="500" text-anchor="start" fill="#172635">机器人状态（ZMQ）</text>
 <text x="820" y="225" font-size="12.5" font-weight="400" text-anchor="start" fill="#536779">任务指令</text>
 <rect x="540" y="250" width="500" height="154" rx="12" fill="#f5f9ff" stroke="#4688c2" stroke-width="1.8"/>
-<text x="560" y="278" font-size="17" font-weight="700" text-anchor="start" fill="#172635">control_runtime</text>
+<text x="560" y="278" font-size="17" font-weight="700" text-anchor="start" fill="#172635">小脑</text>
+<text x="604" y="278" font-size="14" font-weight="500" text-anchor="start" fill="#536779">control_runtime</text>
 <text x="560" y="306" font-size="13" font-weight="400" text-anchor="start" fill="#172635">移动操作规划器：接收动作段，按观测时刻对齐</text>
 <text x="560" y="331" font-size="13" font-weight="400" text-anchor="start" fill="#172635">SONIC v1.1：每 20 ms 输出一次全身关节目标</text>
 <text x="560" y="356" font-size="13" font-weight="400" text-anchor="start" fill="#172635">Dex3-1：执行动作段中的手指目标</text>

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="2100" height="1450" viewBox="0 0 2100 1450" role="img" aria-labelledby="title desc">
 <title id="title">SpaceMIT 人形 SDK 架构：统一操作入口、异步策略控制、多推理后端与仿真实机链路</title>
-<desc id="desc">人形SDK由机型应用、共享运行与控制层、通用推理及硬件组件组成。Web、Android、终端、手柄、Robot Agent和ROS 2导航节点直接连接统一操作服务。HMI、control和driver构成三个核心进程；control调用RL组件，通过ONNX Runtime或MNN执行策略。driver通过MuJoCo或whole_body连接仿真和真实硬件。动作规划器包括SONIC规划行走、通用步态摇杆、全身遥操和VLA移动操作，后两种分别接收pico_runtime和vla_runtime的输出。策略适配与后台规划、运行诊断和跨层安全机制共同支持多机型运行。</desc>
+<desc id="desc">人形SDK由机型应用、共享运行与控制层、通用推理及硬件组件组成。Web、Android、终端、手柄、Robot Agent和ROS 2导航节点直接连接统一操作服务。HMI、control和driver构成三个核心进程；control调用RL组件，通过ONNX Runtime或MNN执行策略。driver通过MuJoCo或whole_body连接仿真和真实硬件。动作规划器包括SONIC规划行走、通用步态摇杆、全身遥操和VLA移动操作，后两种通过大小脑链路接收大脑进程生成的参考。策略适配与后台规划、运行诊断和跨层安全机制共同支持多机型运行。</desc>
 <defs><style>
 text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "WenQuanYi Micro Hei", sans-serif; fill:#172635; }
 .path { fill:#536779; font-size:15px; }
@@ -169,7 +169,7 @@ text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "WenQuanYi Micro Hei
 <text x="685" y="1372" font-size="16" font-weight="400" text-anchor="start" class="note">whole_body 负责整机硬件抽象与安全执行</text>
 <rect x="1340" y="1280" width="710" height="105" rx="12" fill="#f6f8fa" stroke="#a1adba" stroke-width="1.8"/>
 <text x="1365" y="1316" font-size="19" font-weight="600" text-anchor="start">动作规划器：SONIC 规划行走 / 通用步态摇杆 / 全身遥操 / VLA 移动操作</text>
-<text x="1365" y="1346" font-size="17" font-weight="400" text-anchor="start">前两种按速度指令生成参考；后两种接收 pico_runtime、vla_runtime 的输出</text>
+<text x="1365" y="1346" font-size="17" font-weight="400" text-anchor="start">前两种按速度指令生成参考；后两种通过大小脑链路接收大脑生成的参考</text>
 <text x="1365" y="1372" font-size="16" font-weight="400" text-anchor="start" class="note">参考由 SONIC 等跟踪策略执行；过期结果丢弃；线程调度与落核由机型 YAML 配置</text>
 </g>
 <path d="M60 1412 H90" fill="none" stroke="#286fbb" stroke-width="2.6" marker-end="url(#blue)"/>

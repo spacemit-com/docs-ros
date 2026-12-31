@@ -22,7 +22,7 @@ slug: /k3/reference-solutions/humanoid
 SDK 按三层组织：
 
 - **应用层** `application/native/humanoid_<robot>`：每款机型一个独立仓库，包含 YAML 配置、MuJoCo 资源、RL 策略与参考动作、硬件配置和启动脚本，不含通用控制代码
-- **共享层** `application/native/humanoid_common`：核心进程 `driver_runtime`、`control_runtime`、`hmi_runtime`，具身操作的大脑进程 `vla_runtime`，全身遥操进程 `pico_runtime`，算法验证用的 `control_sim2sim_runtime`；共享库包括状态机 `behavior_manager`、感知输入 `perception`、进程通信 `transport` 和操作客户端接口 `operator_client`；另有终端、网页、App、手柄和 MCP 客户端
+- **共享层** `application/native/humanoid_common`：核心进程 `driver_runtime`、`control_runtime`、`hmi_runtime`，大脑进程 `vla_runtime`（具身操作）和 `pico_runtime`（全身遥操），算法验证用的 `control_sim2sim_runtime`；共享库包括状态机 `behavior_manager`、感知输入 `perception`、进程通信 `transport` 和操作客户端接口 `operator_client`；另有终端、网页、App、手柄和 MCP 客户端
 - **组件层** `components/`：`model_zoo/rl`（RL 策略推理，支持 ONNX Runtime 与 MNN）、`simulation/mujoco`（MuJoCo 封装）、`control/whole_body`（整机硬件控制）、`peripherals/motor` 和 `peripherals/imu`（电机与 IMU 驱动）、`model_zoo/vla`（VLA 推理）、`voice_kit` 和 `omni_agent`（语音与对话），可被其他项目复用
 
 分层职责与代码入口详见[3.4.2 开发基础](3.4.2-开发基础.md#1-sdk-架构) §1 SDK 架构。

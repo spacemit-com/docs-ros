@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="1080" height="760" viewBox="0 0 1080 760" role="img" aria-labelledby="title desc">
+<title id="title">大小脑链路的分层与扩展</title>
+<desc id="desc">大脑和小脑是独立进程，每一层都可以单独替换。大脑算法层现有 VLA 和全身遥操，用 RegisterSource 接入新算法，会话管理由各算法共用；两端之间的统一接口分为参考格式和传输方式，参考格式现有隐变量 latent/v1 和人体姿态 smpl_window/v1，用 Register 登记新格式，传输现有 ZeroMQ，用 RegisterTransport 接入其他传输；小脑的大脑规划器由各参考格式共用，跟踪策略现有 SONIC 和 SONIC v1.1，用 RegisterAdapter 和 Bind 接入新策略；执行后端可以选择 MuJoCo 仿真或整机硬件。大脑向小脑发送运动参考，小脑返回机器人状态和任务指令。</desc>
+<defs><style>
+text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "PingFang SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif; }
+</style>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#286fbb"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#c65656"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#368361"/></marker>
+<marker id="dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#486375"/></marker>
+<marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#8a98a7"/></marker>
+</defs>
+<rect width="1080" height="760" fill="#ffffff"/>
+<text x="110" y="30" font-size="14" font-weight="700" text-anchor="middle" fill="#536779">层</text>
+<text x="493" y="30" font-size="14" font-weight="700" text-anchor="middle" fill="#536779">现有实现，虚线为可接入的新实现</text>
+<text x="922" y="30" font-size="14" font-weight="700" text-anchor="middle" fill="#536779">扩展入口</text>
+<rect x="20" y="46" width="1040" height="174" rx="16" fill="#fffaf0" stroke="#c28d2b" stroke-width="1.8"/>
+<text x="40" y="76" font-size="17" font-weight="700" text-anchor="start" fill="#172635">大脑</text>
+<text x="84" y="76" font-size="13" font-weight="400" text-anchor="start" fill="#536779">独立进程，按自己的频率运行，可以单独重启或放到另一台设备</text>
+<text x="110" y="122" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">大脑算法</text>
+<rect x="206" y="88" width="183.333" height="54" rx="10" fill="#fff5dc" stroke="#c28d2b" stroke-width="1.5"/>
+<text x="297.667" y="110" font-size="14.5" font-weight="700" text-anchor="middle" fill="#172635">VLA</text>
+<text x="297.667" y="132" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">相机图像 + 任务指令</text>
+<rect x="401.333" y="88" width="183.333" height="54" rx="10" fill="#fff5dc" stroke="#c28d2b" stroke-width="1.5"/>
+<text x="493" y="110" font-size="14.5" font-weight="700" text-anchor="middle" fill="#172635">全身遥操</text>
+<text x="493" y="132" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">操作员的全身姿态</text>
+<rect x="596.667" y="88" width="183.333" height="54" rx="10" fill="none" stroke="#c28d2b" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="688.333" y="110" font-size="14.5" font-weight="700" text-anchor="middle" fill="#172635">自定义算法</text>
+<text x="688.333" y="132" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">自选输入和模型</text>
+<text x="922" y="111" font-size="13.5" font-weight="700" text-anchor="middle" fill="#172635">RegisterSource</text>
+<text x="922" y="131" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">实现 Predict()，返回参考</text>
+<text x="110" y="188" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">会话管理</text>
+<rect x="206" y="154" width="574" height="54" rx="10" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="493" y="176" font-size="14.5" font-weight="700" text-anchor="middle" fill="#172635">状态历史、指令切换、请求间隔、参考发布</text>
+<text x="493" y="198" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">首次推理前与小脑核对参考格式和参数</text>
+<text x="922" y="177" font-size="13.5" font-weight="500" text-anchor="middle" fill="#536779">共用</text>
+<text x="922" y="197" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">接入新算法时不用改</text>
+<path d="M400 224 V264" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<text x="390" y="249" font-size="12.5" font-weight="500" text-anchor="end" fill="#172635">运动参考</text>
+<path d="M600 264 V224" fill="none" stroke="#c65656" stroke-width="2.4" marker-end="url(#red)"/>
+<text x="610" y="249" font-size="12.5" font-weight="500" text-anchor="start" fill="#172635">机器人状态、任务指令</text>
+<rect x="20" y="268" width="1040" height="174" rx="16" fill="#f4f6f8" stroke="#8393a3" stroke-width="1.8"/>
+<text x="40" y="298" font-size="17" font-weight="700" text-anchor="start" fill="#172635">统一接口</text>
+<text x="118" y="298" font-size="13" font-weight="400" text-anchor="start" fill="#536779">两端只依赖参考格式，不依赖对方的算法和模型</text>
+<text x="110" y="344" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">参考格式</text>
+<rect x="206" y="310" width="183.333" height="54" rx="10" fill="#f1ebfa" stroke="#9a80b6" stroke-width="1.5"/>
+<text x="297.667" y="332" font-size="14.5" font-weight="700" text-anchor="middle" fill="#172635">隐变量</text>
+<text x="297.667" y="354" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">latent/v1</text>
+<rect x="401.333" y="310" width="183.333" height="54" rx="10" fill="#f1ebfa" stroke="#9a80b6" stroke-width="1.5"/>
+<text x="493" y="332" font-size="14.5" font-weight="700" text-anchor="middle" fill="#172635">人体姿态窗口</text>
+<text x="493" y="354" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">smpl_window/v1</text>
+<rect x="596.667" y="310" width="183.333" height="54" rx="10" fill="none" stroke="#9a80b6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="688.333" y="332" font-size="14.5" font-weight="700" text-anchor="middle" fill="#172635">自定义格式</text>
+<text x="688.333" y="354" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">带版本号</text>
+<text x="922" y="333" font-size="13.5" font-weight="700" text-anchor="middle" fill="#172635">Register&lt;T&gt;</text>
+<text x="922" y="353" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">定义校验、时效和编解码</text>
+<text x="110" y="410" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">传输方式</text>
+<rect x="206" y="376" width="281" height="54" rx="10" fill="#f1ebfa" stroke="#9a80b6" stroke-width="1.5"/>
+<text x="346.5" y="398" font-size="14.5" font-weight="700" text-anchor="middle" fill="#172635">ZeroMQ</text>
+<text x="346.5" y="420" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">默认</text>
+<rect x="499" y="376" width="281" height="54" rx="10" fill="none" stroke="#9a80b6" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="639.5" y="398" font-size="14.5" font-weight="700" text-anchor="middle" fill="#172635">自定义传输</text>
+<text x="639.5" y="420" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">实现发布和订阅</text>
+<text x="922" y="399" font-size="13.5" font-weight="700" text-anchor="middle" fill="#172635">RegisterTransport</text>
+<text x="922" y="419" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">用 transport 配置选择</text>
+<path d="M400 446 V486" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<text x="390" y="471" font-size="12.5" font-weight="500" text-anchor="end" fill="#172635">运动参考</text>
+<path d="M600 486 V446" fill="none" stroke="#c65656" stroke-width="2.4" marker-end="url(#red)"/>
+<text x="610" y="471" font-size="12.5" font-weight="500" text-anchor="start" fill="#172635">机器人状态、任务指令</text>
+<rect x="20" y="490" width="1040" height="174" rx="16" fill="#e8f3fb" stroke="#4e8fbb" stroke-width="1.8"/>
+<text x="40" y="520" font-size="17" font-weight="700" text-anchor="start" fill="#172635">小脑</text>
+<text x="84" y="520" font-size="13" font-weight="400" text-anchor="start" fill="#536779">control_runtime，实时控制，不等待大脑</text>
+<text x="110" y="566" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">大脑规划器</text>
+<rect x="206" y="532" width="574" height="54" rx="10" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="493" y="554" font-size="14.5" font-weight="700" text-anchor="middle" fill="#172635">对齐时间、检查时效、切换指令</text>
+<text x="493" y="576" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">超时、停止或出错时，机器人回到站立待命</text>
+<text x="922" y="555" font-size="13.5" font-weight="500" text-anchor="middle" fill="#536779">共用</text>
+<text x="922" y="575" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">接入新格式时不用改</text>
+<text x="110" y="632" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">跟踪策略</text>
+<rect x="206" y="598" width="183.333" height="54" rx="10" fill="#f5f9ff" stroke="#4688c2" stroke-width="1.5"/>
+<text x="297.667" y="620" font-size="14.5" font-weight="700" text-anchor="middle" fill="#172635">SONIC</text>
+<text x="297.667" y="642" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">跟踪人体姿态</text>
+<rect x="401.333" y="598" width="183.333" height="54" rx="10" fill="#f5f9ff" stroke="#4688c2" stroke-width="1.5"/>
+<text x="493" y="620" font-size="14.5" font-weight="700" text-anchor="middle" fill="#172635">SONIC v1.1</text>
+<text x="493" y="642" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">跟踪隐变量</text>
+<rect x="596.667" y="598" width="183.333" height="54" rx="10" fill="none" stroke="#4688c2" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="688.333" y="620" font-size="14.5" font-weight="700" text-anchor="middle" fill="#172635">自定义策略</text>
+<text x="688.333" y="642" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">声明支持的参考格式</text>
+<text x="922" y="621" font-size="13.5" font-weight="700" text-anchor="middle" fill="#172635">RegisterAdapter、Bind&lt;T&gt;</text>
+<text x="922" y="641" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">收到参考后生成关节目标</text>
+<rect x="20" y="690" width="1040" height="54" rx="16" fill="#f6f2fc" stroke="#9a80b6" stroke-width="1.8"/>
+<text x="40" y="723" font-size="17" font-weight="700" text-anchor="start" fill="#172635">执行</text>
+<text x="210" y="723" font-size="14" font-weight="500" text-anchor="start" fill="#172635">MuJoCo 仿真或整机硬件，切换时上层不用改</text>
+<text x="922" y="723" font-size="13" font-weight="500" text-anchor="middle" fill="#172635">driver.backend 配置选择</text>
+<path d="M500 666 V688" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+</svg>
