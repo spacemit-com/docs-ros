@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="1080" height="490" viewBox="0 0 1080 490" role="img" aria-labelledby="title desc">
+<title id="title">G1 自主导航的双板链路</title>
+<desc id="desc">导航板连接激光雷达和深度相机。FAST-LIO2 用激光雷达输出平面里程计 /odom；RTAB-Map 用深度相机和 /odom 建图、定位，输出 /map；深度点云分割出地面和障碍物，输入 Nav2 代价地图。网页控制台设置导航目标，Nav2 规划路径并输出 /cmd_vel，速度桥接节点通过网线把速度指令发送给运控板的操作服务，再由 control_runtime 的运控策略执行。</desc>
+<defs><style>
+text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "PingFang SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif; }
+</style>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#286fbb"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#c65656"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#368361"/></marker>
+<marker id="dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#486375"/></marker>
+<marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#8a98a7"/></marker>
+</defs>
+<rect width="1080" height="490" fill="#ffffff"/>
+<rect x="206" y="20" width="594" height="450" rx="16" fill="#f4f6f8" stroke="#8393a3" stroke-width="1.8"/>
+<text x="226" y="50" font-size="17" font-weight="700" text-anchor="start" fill="#172635">导航板</text>
+<text x="287" y="50" font-size="13" font-weight="400" text-anchor="start" fill="#536779">K3，建图、定位和路径规划</text>
+<rect x="880" y="20" width="180" height="450" rx="16" fill="#e8f3fb" stroke="#4e8fbb" stroke-width="1.8"/>
+<text x="900" y="50" font-size="17" font-weight="700" text-anchor="start" fill="#172635">运控板</text>
+<text x="961" y="50" font-size="13" font-weight="400" text-anchor="start" fill="#536779">K3，全身运控</text>
+<rect x="20" y="80" width="142" height="60" rx="10" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="91" y="105" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">MID360</text>
+<text x="91" y="127" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">激光雷达</text>
+<rect x="20" y="282" width="142" height="60" rx="10" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="91" y="307" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">D435i</text>
+<text x="91" y="329" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">深度相机</text>
+<rect x="228" y="72" width="206" height="76" rx="12" fill="#fff5dc" stroke="#c28d2b" stroke-width="1.8"/>
+<text x="331" y="105" font-size="16" font-weight="700" text-anchor="middle" fill="#172635">FAST-LIO2</text>
+<text x="331" y="127" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">平面里程计 /odom</text>
+<rect x="228" y="216" width="206" height="76" rx="12" fill="#fff5dc" stroke="#c28d2b" stroke-width="1.8"/>
+<text x="331" y="249" font-size="16" font-weight="700" text-anchor="middle" fill="#172635">RTAB-Map</text>
+<text x="331" y="271" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">建图与定位 /map</text>
+<rect x="228" y="336" width="206" height="76" rx="12" fill="#fff5dc" stroke="#c28d2b" stroke-width="1.8"/>
+<text x="331" y="369" font-size="16" font-weight="700" text-anchor="middle" fill="#172635">点云分割</text>
+<text x="331" y="391" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">区分地面和障碍物</text>
+<rect x="536" y="72" width="246" height="60" rx="10" fill="#eff8f2" stroke="#4b9270" stroke-width="1.8"/>
+<text x="659" y="97" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">网页控制台</text>
+<text x="659" y="119" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">建图、管理地图、设置目标</text>
+<rect x="536" y="188" width="246" height="132" rx="12" fill="#f5f9ff" stroke="#4688c2" stroke-width="1.8"/>
+<text x="659" y="227" font-size="17" font-weight="700" text-anchor="middle" fill="#172635">Nav2</text>
+<text x="659" y="249" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">代价地图</text>
+<text x="659" y="271" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">全局规划：Theta*</text>
+<text x="659" y="293" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">路径跟踪：RPP 或全向控制器</text>
+<rect x="536" y="376" width="246" height="70" rx="12" fill="#f5f9ff" stroke="#4688c2" stroke-width="1.8"/>
+<text x="659" y="406" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">速度桥接</text>
+<text x="659" y="428" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">g1_cmd_vel_bridge_node</text>
+<path d="M166 110 H224" fill="none" stroke="#368361" stroke-width="2.4" marker-end="url(#green)"/>
+<path d="M166 302 H195 V254 H224" fill="none" stroke="#368361" stroke-width="2.4" marker-end="url(#green)"/>
+<path d="M166 322 H195 V374 H224" fill="none" stroke="#368361" stroke-width="2.4" marker-end="url(#green)"/>
+<path d="M331 152 V212" fill="none" stroke="#486375" stroke-width="2.4" marker-end="url(#dark)"/>
+<text x="341" y="187" font-size="12.5" font-weight="500" text-anchor="start" fill="#172635">/odom</text>
+<path d="M438 110 H485 V214 H532" fill="none" stroke="#486375" stroke-width="2.4" marker-end="url(#dark)"/>
+<text x="488" y="102" font-size="12.5" font-weight="500" text-anchor="middle" fill="#172635">/odom</text>
+<path d="M438 254 H532" fill="none" stroke="#486375" stroke-width="2.4" marker-end="url(#dark)"/>
+<text x="484" y="246" font-size="12.5" font-weight="500" text-anchor="middle" fill="#172635">地图、定位</text>
+<path d="M438 374 H485 V294 H532" fill="none" stroke="#486375" stroke-width="2.4" marker-end="url(#dark)"/>
+<text x="485" y="394" font-size="12.5" font-weight="500" text-anchor="middle" fill="#172635">障碍物</text>
+<path d="M659 136 V184" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<text x="669" y="165" font-size="12.5" font-weight="500" text-anchor="start" fill="#172635">导航目标</text>
+<path d="M659 324 V372" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<text x="669" y="353" font-size="12.5" font-weight="500" text-anchor="start" fill="#172635">/cmd_vel</text>
+<path d="M786 411 H840 V116 H890" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<text x="840" y="433" font-size="12.5" font-weight="500" text-anchor="middle" fill="#172635">速度指令</text>
+<text x="840" y="452" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">网线</text>
+<rect x="894" y="76" width="152" height="80" rx="12" fill="#eff8f2" stroke="#4b9270" stroke-width="1.8"/>
+<text x="970" y="111" font-size="16" font-weight="700" text-anchor="middle" fill="#172635">操作服务</text>
+<text x="970" y="133" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">分配控制权</text>
+<rect x="894" y="216" width="152" height="80" rx="12" fill="#f5f9ff" stroke="#4688c2" stroke-width="1.8"/>
+<text x="970" y="251" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">control_runtime</text>
+<text x="970" y="273" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">运控策略</text>
+<rect x="894" y="356" width="152" height="80" rx="12" fill="#f1ebfa" stroke="#9a80b6" stroke-width="1.8"/>
+<text x="970" y="391" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">driver_runtime</text>
+<text x="970" y="413" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">电机与 IMU</text>
+<path d="M970 160 V212" fill="none" stroke="#486375" stroke-width="2.4" marker-end="url(#dark)"/>
+<path d="M970 300 V352" fill="none" stroke="#486375" stroke-width="2.4" marker-start="url(#dark)" marker-end="url(#dark)"/>
+</svg>

@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="1080" height="500" viewBox="0 0 1080 500" role="img" aria-labelledby="title desc">
+<title id="title">Robot Agent 语音交互链路</title>
+<desc id="desc">Robot Agent 由四部分组成：VoiceKit 负责唤醒、语音识别和播报，联调时可用文字终端代替；Omni Agent Core 的快脑匹配固定口令，并处理打断、动作确认和结果检查；可选的慢脑用大语言模型处理对话，并听懂要去的地点；g1_runtime 检查动作白名单和授权，申请控制权，必要时切换策略，确认动作收稳后释放控制权。g1_runtime 直接连接人形核心进程中的操作服务 operator_service，发送动作请求和导航速度，并接收状态反馈。操作服务运行在 hmi_runtime 进程中，分配控制权、管理语音授权，与 control_runtime 交换指令和状态，人工可随时接管。启用地点导航时，g1_runtime 向 Nav2 发送目标，并把 Nav2 输出的速度转发给操作服务。操作者通过网页操作台或 Android App 授权语音动作、接管控制。</desc>
+<defs><style>
+text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "PingFang SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif; }
+</style>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#286fbb"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#c65656"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#368361"/></marker>
+<marker id="dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#486375"/></marker>
+<marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#8a98a7"/></marker>
+</defs>
+<rect width="1080" height="500" fill="#ffffff"/>
+<rect x="20" y="20" width="680" height="460" rx="16" fill="#f4f6f8" stroke="#8393a3" stroke-width="1.8"/>
+<text x="40" y="50" font-size="17" font-weight="700" text-anchor="start" fill="#172635">Robot Agent</text>
+<text x="152" y="50" font-size="13" font-weight="400" text-anchor="start" fill="#536779">理解口令，提出动作和导航请求，不直接控制电机</text>
+<rect x="36" y="72" width="170" height="198" rx="12" fill="#eff8f2" stroke="#4b9270" stroke-width="1.8"/>
+<text x="121" y="104" font-size="17" font-weight="700" text-anchor="middle" fill="#172635">VoiceKit</text>
+<text x="121" y="140" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">唤醒词“小进小进”</text>
+<text x="121" y="168" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">语音识别</text>
+<text x="121" y="196" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">语音播报</text>
+<text x="121" y="244" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">麦克风与扬声器</text>
+<rect x="36" y="384" width="170" height="54" rx="10" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="121" y="406" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">文字终端</text>
+<text x="121" y="425" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">仿真联调时代替语音</text>
+<rect x="278" y="72" width="196" height="198" rx="12" fill="#fff5dc" stroke="#c28d2b" stroke-width="1.8"/>
+<text x="376" y="104" font-size="17" font-weight="700" text-anchor="middle" fill="#172635">Omni Agent Core</text>
+<text x="376" y="140" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">快脑：匹配固定口令</text>
+<text x="376" y="168" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">打断与动作确认</text>
+<text x="376" y="196" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">检查动作结果</text>
+<text x="376" y="244" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">不匹配时不执行动作</text>
+<rect x="278" y="384" width="196" height="54" rx="10" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="376" y="406" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">慢脑（可选）</text>
+<text x="376" y="425" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">大语言模型，对话与目的地</text>
+<rect x="546" y="72" width="138" height="366" rx="12" fill="#f5f9ff" stroke="#4688c2" stroke-width="1.8"/>
+<text x="615" y="104" font-size="17" font-weight="700" text-anchor="middle" fill="#172635">g1_runtime</text>
+<text x="615" y="154" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">动作白名单</text>
+<text x="615" y="192" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">检查授权</text>
+<text x="615" y="230" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">申请控制权</text>
+<text x="615" y="268" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">必要时切换策略</text>
+<text x="615" y="306" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">确认动作收稳</text>
+<text x="615" y="344" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">释放控制权</text>
+<text x="615" y="382" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">转发导航速度</text>
+<path d="M210 156 H274" fill="none" stroke="#368361" stroke-width="2.4" marker-end="url(#green)"/>
+<text x="242" y="146" font-size="12.5" font-weight="500" text-anchor="middle" fill="#172635">口令</text>
+<path d="M274 206 H210" fill="none" stroke="#8a98a7" stroke-width="2.4" marker-end="url(#gray)"/>
+<text x="242" y="226" font-size="12.5" font-weight="500" text-anchor="middle" fill="#172635">应答</text>
+<path d="M210 411 H242 V250 H274" fill="none" stroke="#368361" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#green)"/>
+<path d="M376 274 V380" fill="none" stroke="#8a98a7" stroke-width="2.4" stroke-dasharray="5 4" marker-start="url(#gray)" marker-end="url(#gray)"/>
+<path d="M478 156 H542" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<text x="510" y="146" font-size="12.5" font-weight="500" text-anchor="middle" fill="#172635">请求</text>
+<path d="M542 206 H478" fill="none" stroke="#c65656" stroke-width="2.4" marker-end="url(#red)"/>
+<text x="510" y="226" font-size="12.5" font-weight="500" text-anchor="middle" fill="#172635">结果</text>
+<rect x="800" y="20" width="260" height="312" rx="16" fill="#e8f3fb" stroke="#4e8fbb" stroke-width="1.8"/>
+<text x="820" y="50" font-size="17" font-weight="700" text-anchor="start" fill="#172635">人形核心进程</text>
+<rect x="816" y="70" width="228" height="140" rx="12" fill="#eff8f2" stroke="#4b9270" stroke-width="1.8"/>
+<text x="930" y="96" font-size="17" font-weight="700" text-anchor="middle" fill="#172635">操作服务</text>
+<text x="930" y="115" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">operator_service</text>
+<text x="930" y="142" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">分配控制权，管理语音授权</text>
+<text x="930" y="165" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">人工可随时接管</text>
+<text x="930" y="194" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">运行在 hmi_runtime 进程中</text>
+<rect x="816" y="256" width="228" height="62" rx="12" fill="#f5f9ff" stroke="#4688c2" stroke-width="1.8"/>
+<text x="930" y="281" font-size="17" font-weight="700" text-anchor="middle" fill="#172635">control_runtime</text>
+<text x="930" y="304" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">状态机与动作策略</text>
+<path d="M930 213 V253" fill="none" stroke="#486375" stroke-width="2.4" marker-start="url(#dark)" marker-end="url(#dark)"/>
+<rect x="800" y="352" width="260" height="54" rx="10" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="930" y="374" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">网页操作台、Android App</text>
+<text x="930" y="393" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">授权语音动作、接管控制</text>
+<path d="M796 379 H770 V188 H812" fill="none" stroke="#486375" stroke-width="2.4" marker-end="url(#dark)"/>
+<path d="M688 116 H812" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<text x="748" y="106" font-size="12.5" font-weight="500" text-anchor="middle" fill="#172635">动作、速度</text>
+<path d="M812 146 H688" fill="none" stroke="#c65656" stroke-width="2.4" marker-end="url(#red)"/>
+<text x="735" y="166" font-size="12.5" font-weight="500" text-anchor="middle" fill="#172635">状态反馈</text>
+<rect x="800" y="426" width="260" height="54" rx="10" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="930" y="448" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">导航 Nav2（可选）</text>
+<text x="930" y="467" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">前往口令中的地点</text>
+<path d="M688 408 H738 V453 H796" fill="none" stroke="#486375" stroke-width="2.4" stroke-dasharray="5 4" marker-start="url(#dark)" marker-end="url(#dark)"/>
+<text x="748" y="473" font-size="12.5" font-weight="500" text-anchor="middle" fill="#172635">目标、速度</text>
+</svg>
