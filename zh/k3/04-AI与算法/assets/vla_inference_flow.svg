@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="1080" height="380" viewBox="0 0 1080 380" role="img" aria-labelledby="title desc">
+<title id="title">VLA 推理流程</title>
+<desc id="desc">应用把相机图像、任务指令和机器人状态组成观测，调用 libvla 的 Predict。libvla 在 K3 上依次运行视觉编码、语言主干和动作头，视觉编码、动作头和归一化参数在 mmproj.gguf 中，语言主干和词表在 model.gguf 中。模型一次返回未来多步动作，应用选择执行其中的若干步，再用新的观测进行下一次预测。</desc>
+<defs><style>
+text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "PingFang SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif; }
+</style>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#286fbb"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#c65656"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#368361"/></marker>
+<marker id="dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#486375"/></marker>
+<marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#8a98a7"/></marker>
+</defs>
+<rect width="1080" height="380" fill="#ffffff"/>
+<rect x="20" y="20" width="236" height="286" rx="16" fill="#f4f6f8" stroke="#8393a3" stroke-width="1.8"/>
+<text x="40" y="50" font-size="17" font-weight="700" text-anchor="start" fill="#172635">观测</text>
+<rect x="38" y="66" width="200" height="66" rx="12" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="138" y="94" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">相机图像</text>
+<text x="138" y="116" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">一路或多路 RGB</text>
+<rect x="38" y="146" width="200" height="66" rx="12" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="138" y="174" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">任务指令</text>
+<text x="138" y="196" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">例如 open the drawer</text>
+<rect x="38" y="226" width="200" height="66" rx="12" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="138" y="254" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">机器人状态</text>
+<text x="138" y="276" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">关节角或末端位姿等</text>
+<rect x="340" y="20" width="400" height="286" rx="16" fill="#e8f3fb" stroke="#4e8fbb" stroke-width="1.8"/>
+<text x="360" y="50" font-size="17" font-weight="700" text-anchor="start" fill="#172635">libvla</text>
+<text x="416.547" y="50" font-size="13" font-weight="400" text-anchor="start" fill="#536779">在 K3 本地推理</text>
+<rect x="358" y="78" width="98" height="92" rx="12" fill="#fff5dc" stroke="#c28d2b" stroke-width="1.8"/>
+<text x="407" y="119" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">视觉编码</text>
+<text x="407" y="141" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">提取图像特征</text>
+<rect x="491" y="78" width="98" height="92" rx="12" fill="#fff5dc" stroke="#c28d2b" stroke-width="1.8"/>
+<text x="540" y="119" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">语言主干</text>
+<text x="540" y="141" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">结合任务指令</text>
+<rect x="624" y="78" width="98" height="92" rx="12" fill="#fff5dc" stroke="#c28d2b" stroke-width="1.8"/>
+<text x="673" y="119" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">动作头</text>
+<text x="673" y="141" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">生成多步动作</text>
+<path d="M459 124 H488" fill="none" stroke="#486375" stroke-width="2.4" marker-end="url(#dark)"/>
+<path d="M592 124 H621" fill="none" stroke="#486375" stroke-width="2.4" marker-end="url(#dark)"/>
+<rect x="358" y="224" width="176" height="64" rx="12" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="446" y="251" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">model.gguf</text>
+<text x="446" y="273" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">语言主干与词表</text>
+<rect x="546" y="224" width="176" height="64" rx="12" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="634" y="251" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">mmproj.gguf</text>
+<text x="634" y="273" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">视觉、动作头和归一化</text>
+<text x="540" y="208" font-size="12.5" font-weight="500" text-anchor="middle" fill="#172635">同一模型包中的两个文件</text>
+<path d="M260 163 H336" fill="none" stroke="#368361" stroke-width="2.4" marker-end="url(#green)"/>
+<text x="298" y="153" font-size="12.5" font-weight="500" text-anchor="middle" fill="#172635">Predict</text>
+<rect x="824" y="20" width="236" height="120" rx="12" fill="#eff8f2" stroke="#4b9270" stroke-width="1.8"/>
+<text x="942" y="64" font-size="16" font-weight="700" text-anchor="middle" fill="#172635">多步动作</text>
+<text x="942" y="86" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">关节目标、末端位姿增量等</text>
+<text x="942" y="108" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">例如 16 步，每步 7 维</text>
+<rect x="824" y="196" width="236" height="110" rx="12" fill="#eff8f2" stroke="#4b9270" stroke-width="1.8"/>
+<text x="942" y="235" font-size="16" font-weight="700" text-anchor="middle" fill="#172635">应用</text>
+<text x="942" y="257" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">选择执行其中的若干步</text>
+<text x="942" y="279" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">发送给机器人或仿真</text>
+<path d="M744 80 H820" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<text x="782" y="70" font-size="12.5" font-weight="500" text-anchor="middle" fill="#172635">返回</text>
+<path d="M942 144 V192" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<path d="M942 310 V346 H138 V310" fill="none" stroke="#8a98a7" stroke-width="2.4" stroke-dasharray="5 4" marker-end="url(#gray)"/>
+<text x="540" y="368" font-size="12.5" font-weight="500" text-anchor="middle" fill="#172635">执行后更新观测，再次预测</text>
+</svg>

@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="zh-CN" width="1080" height="480" viewBox="0 0 1080 480" role="img" aria-labelledby="title desc">
+<title id="title">全身运动的指令、策略与执行</title>
+<desc id="desc">操作服务把速度指令和动作请求交给 control_runtime。基础运控按速度指令行走；全身动作跟踪的参考动作来自动作目录或动作规划器，规划器按速度指令、pico_runtime 的操作员姿态或 vla_runtime 的动作段实时生成参考；感知运控还使用深度图、高程图等感知数据。策略输出的关节目标经过安全检查后发送给 driver_runtime，driver_runtime 返回机器人状态。</desc>
+<defs><style>
+text { font-family: "Noto Sans CJK SC", "Noto Sans CJK JP", "PingFang SC", "Microsoft YaHei", "WenQuanYi Micro Hei", sans-serif; }
+</style>
+<marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#286fbb"/></marker>
+<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#c65656"/></marker>
+<marker id="green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#368361"/></marker>
+<marker id="dark" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#486375"/></marker>
+<marker id="gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#8a98a7"/></marker>
+</defs>
+<rect width="1080" height="480" fill="#ffffff"/>
+<rect x="256" y="20" width="596" height="440" rx="16" fill="#e8f3fb" stroke="#4e8fbb" stroke-width="1.8"/>
+<text x="276" y="50" font-size="17" font-weight="700" text-anchor="start" fill="#172635">control_runtime</text>
+<text x="423.688" y="50" font-size="13" font-weight="400" text-anchor="start" fill="#536779">模型推理与安全检查</text>
+<rect x="20" y="70" width="172" height="66" rx="12" fill="#eff8f2" stroke="#4b9270" stroke-width="1.8"/>
+<text x="106" y="98" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">操作服务</text>
+<text x="106" y="120" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">网页、手柄、语音等</text>
+<rect x="20" y="252" width="172" height="56" rx="10" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="106" y="275" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">pico_runtime</text>
+<text x="106" y="297" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">操作员的全身姿态</text>
+<rect x="20" y="324" width="172" height="56" rx="10" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="106" y="347" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">vla_runtime</text>
+<text x="106" y="369" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">VLA 输出的动作段</text>
+<rect x="20" y="396" width="172" height="56" rx="10" fill="#ffffff" stroke="#8d9cab" stroke-width="1.5"/>
+<text x="106" y="419" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">感知数据</text>
+<text x="106" y="441" font-size="12.5" font-weight="400" text-anchor="middle" fill="#536779">深度图、高程图等</text>
+<rect x="290" y="152" width="204" height="60" rx="10" fill="#fff5dc" stroke="#c28d2b" stroke-width="1.8"/>
+<text x="392" y="177" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">动作目录</text>
+<text x="392" y="199" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">舞蹈、武术等参考动作</text>
+<rect x="290" y="232" width="204" height="142" rx="12" fill="#fff5dc" stroke="#c28d2b" stroke-width="1.8"/>
+<text x="392" y="265" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">动作规划器</text>
+<text x="392" y="287" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">SONIC 规划行走</text>
+<text x="392" y="309" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">通用步态摇杆</text>
+<text x="392" y="331" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">PICO 全身遥操</text>
+<text x="392" y="353" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">移动操作</text>
+<rect x="596" y="70" width="210" height="66" rx="12" fill="#f5f9ff" stroke="#4688c2" stroke-width="1.8"/>
+<text x="701" y="98" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">基础运控、动作模仿</text>
+<text x="701" y="120" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">按速度行走，播放单个动作</text>
+<rect x="596" y="214" width="210" height="88" rx="12" fill="#f5f9ff" stroke="#4688c2" stroke-width="1.8"/>
+<text x="701" y="242" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">全身动作跟踪</text>
+<text x="701" y="264" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">SONIC</text>
+<text x="701" y="286" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">SuperMimic、BFM-Zero</text>
+<rect x="596" y="386" width="210" height="66" rx="12" fill="#f5f9ff" stroke="#4688c2" stroke-width="1.8"/>
+<text x="701" y="414" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">感知运控</text>
+<text x="701" y="436" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">按速度行走，根据地形落脚</text>
+<path d="M196 92 H592" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<text x="400" y="84" font-size="12.5" font-weight="500" text-anchor="middle" fill="#172635">速度指令、动作请求</text>
+<path d="M224 92 V182" fill="none" stroke="#286fbb" stroke-width="2.4"/>
+<path d="M224 182 H286" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<path d="M224 182 V254" fill="none" stroke="#286fbb" stroke-width="2.4"/>
+<path d="M224 254 H286" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<path d="M196 290 H286" fill="none" stroke="#368361" stroke-width="2.4" marker-end="url(#green)"/>
+<path d="M196 352 H286" fill="none" stroke="#368361" stroke-width="2.4" marker-end="url(#green)"/>
+<path d="M196 424 H592" fill="none" stroke="#368361" stroke-width="2.4" marker-end="url(#green)"/>
+<path d="M498 182 H545 V240 H592" fill="none" stroke="#486375" stroke-width="2.4" marker-end="url(#dark)"/>
+<path d="M498 303 H545 V276 H592" fill="none" stroke="#486375" stroke-width="2.4" marker-end="url(#dark)"/>
+<text x="545" y="262" font-size="12.5" font-weight="500" text-anchor="middle" fill="#172635">参考动作</text>
+<path d="M810 103 H830 V419 H810" fill="none" stroke="#286fbb" stroke-width="2.4"/>
+<path d="M810 246 H924" fill="none" stroke="#286fbb" stroke-width="2.4" marker-end="url(#blue)"/>
+<text x="889" y="236" font-size="12.5" font-weight="500" text-anchor="middle" fill="#172635">关节目标</text>
+<path d="M924 286 H856" fill="none" stroke="#c65656" stroke-width="2.4" marker-end="url(#red)"/>
+<text x="890" y="308" font-size="12.5" font-weight="500" text-anchor="middle" fill="#172635">状态反馈</text>
+<rect x="928" y="206" width="136" height="120" rx="12" fill="#f1ebfa" stroke="#9a80b6" stroke-width="1.8"/>
+<text x="996" y="250" font-size="15" font-weight="700" text-anchor="middle" fill="#172635">driver_runtime</text>
+<text x="996" y="272" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">电机与 IMU</text>
+<text x="996" y="294" font-size="13" font-weight="400" text-anchor="middle" fill="#172635">或 MuJoCo 仿真</text>
+</svg>
