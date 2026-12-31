@@ -22,7 +22,7 @@ slug: /k3/reference-solutions/humanoid
 SDK 按三层组织：
 
 - **应用层** `application/native/humanoid_<robot>`：每款机型一个独立仓库，包含 YAML 配置、MuJoCo 资源、RL 策略与参考动作、硬件配置和启动脚本，不含通用控制代码
-- **共享层** `application/native/humanoid_common`：核心进程 `driver_runtime`、`control_runtime`、`hmi_runtime`，具身操作的大脑进程 `vla_runtime`，算法验证用的 `control_sim2sim_runtime`；共享库包括状态机 `behavior_manager`、感知输入 `perception`、进程通信 `transport` 和操作客户端接口 `operator_client`；另有终端、网页、App、手柄和 MCP 客户端
+- **共享层** `application/native/humanoid_common`：核心进程 `driver_runtime`、`control_runtime`、`hmi_runtime`，具身操作的大脑进程 `vla_runtime`，全身遥操进程 `pico_runtime`，算法验证用的 `control_sim2sim_runtime`；共享库包括状态机 `behavior_manager`、感知输入 `perception`、进程通信 `transport` 和操作客户端接口 `operator_client`；另有终端、网页、App、手柄和 MCP 客户端
 - **组件层** `components/`：`model_zoo/rl`（RL 策略推理，支持 ONNX Runtime 与 MNN）、`simulation/mujoco`（MuJoCo 封装）、`control/whole_body`（整机硬件控制）、`peripherals/motor` 和 `peripherals/imu`（电机与 IMU 驱动）、`model_zoo/vla`（VLA 推理）、`voice_kit` 和 `omni_agent`（语音与对话），可被其他项目复用
 
 分层职责与代码入口详见[3.4.2 开发基础](3.4.2-开发基础.md#1-sdk-架构) §1 SDK 架构。
@@ -59,8 +59,8 @@ SDK 按三层组织：
 | [3.4.4 全身运动](3.4.4-全身运动.md) | RL 策略接入、基础运控、动作模仿、全身动作跟踪、动作规划器、感知运控和策略切换 |
 | [3.4.5 具身操作](3.4.5-具身操作.md) | G1 移动操作仿真：K3 运行 GR00T N1.7 和 SONIC v1.1，网页或语音下达任务 |
 | [3.4.6 自主导航](3.4.6-自主导航.md) | G1 使用激光雷达和深度相机建图、定位，用 Nav2 导航并控制行走 |
-| [3.4.7 人机交互](3.4.7-人机交互.md) | 网页、App、手柄等多端操作，Robot Agent 语音交互和 MCP 动作工具 |
-| [3.4.8 仿真验证](3.4.8-仿真验证.md) | PC 与 K3 跨机的 FSM 全链仿真和 sim2sim 算法仿真、PC 单机仿真、K3 本机仿真，VLA 策略闭环评测 |
+| [3.4.7 人机交互](3.4.7-人机交互.md) | 网页、App、手柄等多端操作，Robot Agent 语音交互和地点导航，PICO 全身遥操，MCP 动作工具 |
+| [3.4.8 仿真验证](3.4.8-仿真验证.md) | PC 与 K3 跨机的 FSM 全链仿真和 sim2sim 算法仿真、PC 单机仿真、K3 本机仿真，灵龙双臂视觉抓放，VLA 策略闭环评测 |
 | [3.4.9 灵龙实机部署](3.4.9-灵龙实机部署.md) | 灵龙全身模式和固定底座展示、动作、网页语音和开机服务 |
 | [3.4.10 G1 实机部署](3.4.10-G1实机部署.md) | G1 硬件配置、启动操作、运控模式、感知运控、Robot Agent 和开机服务 |
 
@@ -87,14 +87,15 @@ SDK 按三层组织：
 | 站立与行走 | 三种常规运控 | 站立 | 行走和奔跑，仅仿真 |
 | 全身动作 | SONIC、SuperMimic、BFM-Zero；舞蹈运控仅仿真 | SONIC、SuperMimic、动作策略和手臂动作 | 不支持 |
 | 动作规划器 | SONIC 规划行走、通用步态摇杆 | 不支持 | 不支持 |
+| 全身遥操 | PICO 头显，SONIC 跟踪 | 不支持 | 不支持 |
 | 感知运控 | Hiking；地形运控和跑酷仅仿真 | 不支持 | 不支持 |
 | RL 中切换模式 | 所有模式 | SONIC 与 SuperMimic | 不支持 |
 | 坐姿启动与返座 | 支持 | 不支持 | 不支持 |
 | 固定底座展示 | 不支持 | 支持 | 不支持 |
 | 操作客户端 | 终端、网页、App | 终端、网页、App | 终端、网页 |
 | 手柄 | 支持 | 不支持 | 不支持 |
-| 语音交互 | Robot Agent，唤醒词和自由对话 | 网页按键语音 | 不支持 |
-| 具身操作 | GR00T N1.7 移动操作，仅仿真 | 不支持 | 不支持 |
+| 语音交互 | Robot Agent，唤醒词、自由对话和地点导航 | 网页按键语音 | 不支持 |
+| 具身操作 | GR00T N1.7 移动操作，仅仿真 | 双臂视觉抓放，仅 PC 仿真 | 不支持 |
 | 自主导航 | 建图、定位和 Nav2 导航 | 速度桥接 | 不支持 |
 
 ### 3.3 软件版本
@@ -118,7 +119,7 @@ G1 的 SONIC 规划行走需要 SpaceMIT EP 2.0.7 及以上，SONIC 和 BFM-Zero
 | 感知运控 | 深度图、高程图、机体速度和彩色图像通过 YAML 接入策略，支持台阶、地形和跑酷策略 |
 | 具身操作 | GR00T N1.7 与 SONIC v1.1 协同的移动操作，支持网页和语音下达任务 |
 | 自主导航 | 激光里程计、RTAB-Map 建图与定位、Nav2 导航，与人工和语音操作协调控制权 |
-| 人机交互 | 终端、网页、Android App、手柄，Robot Agent 语音，MCP 动作工具 |
+| 人机交互 | 终端、网页、Android App、手柄，Robot Agent 语音和地点导航，PICO 全身遥操，MCP 动作工具 |
 | 仿真 | PC 和 K3 运行 MuJoCo，运行中切换场景，LIBERO、LocoManiLab 和 RoboCasa 策略评测 |
 | 推理 | ONNX Runtime 与 MNN，SpaceMIT EP 和 CPU 算子加速，YAML 配置线程和 CPU |
 | 整机硬件 | 电机与 IMU 聚合、关节耦合映射、反馈检查与故障保护 |
